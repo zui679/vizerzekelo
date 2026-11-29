@@ -50,6 +50,10 @@ VE.energia = {
   MERES_NAPONTA: 96,                   // 15 percenként
 };
 
+// A ThingSpeak csatorna (csak OLVASÁSRA). Ha elkészült, ide kell írni a számát, pl. csatorna: 1234567.
+// Nyilvános csatornához olvasó kulcs nem kell. Az ÍRÁSI kulcs SOHA nem kerülhet ide!
+VE.THINGSPEAK = { csatorna: null, olvasoKulcs: null };
+
 // A projekt tárhelye – a kártyák és a „Tovább” rész linkjei ide mutatnak.
 VE.REPO_URL = "https://github.com/zui679/vizerzekelo/blob/main/";
 VE.repoLink = function (utvonal) { return VE.REPO_URL + utvonal; };

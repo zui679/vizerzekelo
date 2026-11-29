@@ -16,6 +16,12 @@ A formátum: minden verziónál röviden, mi változott. Dátum: ÉÉÉÉ-HH-NN.
   víz → szenzor → feszültség → ADC (31 minta, nyesett átlag) → képlet → elküldött érték.
   pH kalibráló mini-játék (a 6,86-os puffer hibájával), és bemutató arról, miért kap egyszerre
   csak egy szenzor áramot.
+- **Adatút szakasz (5. rész):** a doboztól a grafikonig – az út 6 állomása kattintható magyarázattal
+  és „Küldj egy üzenetet!” animációval; adatküldési technológiák összevetése (hatótáv × fogyasztás);
+  adatgrafikon mezőválasztóval, statisztikával és CSV letöltéssel (a `thingspeak_letoltes.py`
+  formájában); a 11.6 adatelemzési feladatai. Amíg nincs ThingSpeak csatorna, szemléltető
+  mintaadatokat mutat (és ezt kiírja); a csatorna számát a `weboldal/js/adatok/konstansok.js`-ben
+  kell megadni (`VE.THINGSPEAK.csatorna`, csak olvasás).
 - **Energia szakasz (4. rész):** „Elég-e a napelem?” – mérési időköz, GSM / WiFi, napelem (5/6/10 W),
   akku (1–4 cella), hónap és ködös napok beállítása; mutatók (egy mérés, napi fogyasztás, termelés,
   mérleg, tartalék napokban), a ciklus energiájának összetevői, a havi termelés és a fogyasztás

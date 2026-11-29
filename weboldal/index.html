@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/szakaszok.css">
   <link rel="stylesheet" href="css/szimulatorok.css">
   <link rel="stylesheet" href="css/energia.css">
+  <link rel="stylesheet" href="css/adatut.css">
   <script>
     // A téma beállítása még a rajzolás előtt, hogy ne villanjon.
     try {
@@ -31,6 +32,7 @@
         <a href="#szenzorok">Szenzorok</a>
         <a href="#mukodes">Működés</a>
         <a href="#energia">Energia</a>
+        <a href="#adatut">Adatút</a>
         <a href="#tovabb">Tovább</a>
       </nav>
       <button class="tema-gomb" id="tema-gomb" type="button" aria-label="Világos / sötét téma váltása">
@@ -267,7 +269,19 @@
       </div>
     </section>
 
-    <!-- ===================== 6. TOVÁBB ===================== -->
+    <!-- ===================== 6. ADATÚT ===================== -->
+    <section id="adatut" class="szakasz">
+      <div class="szakasz-fej">
+        <p class="cimke">5. rész</p>
+        <h2>Adatút – a folyóparttól a grafikonig</h2>
+        <p>Negyedóránként egy apró üzenet indul a dobozból: a mobilhálózaton és az interneten át a ThingSpeak felhőbe, ahonnan bárki megnézheti. Kövesd végig az útját, és nézd meg, mit lehet kiolvasni az adatokból!</p>
+      </div>
+      <div class="panel e-blokk" id="adatut-ut"></div>
+      <div class="panel e-blokk" id="adatut-tech"></div>
+      <div class="panel e-blokk" id="adatut-adatok"></div>
+    </section>
+
+    <!-- ===================== 7. TOVÁBB ===================== -->
     <section id="tovabb" class="szakasz tovabb">
       <div class="szakasz-fej">
         <p class="cimke">Tovább</p>
@@ -313,6 +327,7 @@
   <script src="js/szakaszok/mukodes.js"></script>
   <script src="js/fizika/energia.js"></script>
   <script src="js/szakaszok/energia.js"></script>
+  <script src="js/szakaszok/adatut.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

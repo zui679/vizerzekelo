@@ -80,6 +80,7 @@
     VE.szenzorok.init();
     VE.mukodes.init();
     VE.energiaSzakasz.init();
+    VE.adatutSzakasz.init();
     menuKovetes();
   }
 

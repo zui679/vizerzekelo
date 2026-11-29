@@ -256,6 +256,19 @@ Amit a tervhez képest pontosítottunk:
   és ezt kiírja. (Csak olvasási hozzáférés – a Write API kulcs soha nem kerül az oldalra.)
 - Kapcsolódó adatelemzési feladatok a `11_oktatasi_segedlet.md` 11.6 pontjából, linkkel.
 
+**✅ Elkészült** („5. rész – Adatút”, `js/szakaszok/adatut.js`):
+- az út 6 állomása (doboz → LTE modem → bázisállomás → internet → ThingSpeak → te), állomásonként
+  a docs/05 tényei (URL-formátum, AT parancsok, CSQ → dBm táblázat, 3–6 MB/hó, HTTP vs. HTTPS,
+  UTC időbélyeg, ThingSpeak korlátok), „Küldj egy üzenetet!” animációval;
+- technológia-összehasonlító: hatótáv × fogyasztás rács, a választott LTE Cat-1 kiemelve, a 2G áthúzva,
+  kártyák a docs/05 5.1 táblázatából;
+- adatgrafikon mezőválasztóval, célkereszt-tooltippel, statisztikával; a hiányzó mérésnél megszakad a
+  vonal (a mérések tényleges időközéből számolva); CSV letöltés a `thingspeak_letoltes.py` formájában;
+- élő adat: `VE.THINGSPEAK.csatorna` (konstansok.js) – csak olvas; amíg nincs csatorna, vagy ha nem
+  érhető el, **szemléltető mintaadatok** (3 nap, napi ritmus, egy eső, két hiányzó mérés), ezt ki is írja;
+- a 11.6 adatelemzési feladatok közül négy, a mintaadatokon is kipróbálható.
+
+
 ### 4.7 Szótár, források, „Építsd meg te is!”
 
 - A `docs/szotar.md` fogalmai: az oldal szövegében szaggatott aláhúzás, rámutatva / koppintva buborék.
@@ -300,7 +313,7 @@ weboldal/
         ├── mukodes.js         ✅ ciklus-lejátszó (forgatókönyv-választó, idővonal, soros monitor, üzenet)
         ├── szenzorok.js       ✅ fülek, animációs ciklus; a szimulátorok bejegyzése
         ├── energia.js         ✅ Energia szakasz: beállítások, mutatók, 3 grafikon, TPL5110, kvíz
-        └── adatut.js          ⏳
+        └── adatut.js          ✅ Adatút szakasz: az út, technológiák, adatgrafikon, CSV, feladatok
     szimulatorok/              ✅ szenzoronként egy fájl: vizho, ph, ec, zavarossag,
                                   oxigen, doboz, akku, olcso („Drága vagy olcsó?”)
                                   (új szenzor = új fájl + egy <script> sor)
@@ -377,7 +390,7 @@ soros kiírás, AT parancs), így új forgatókönyv hozzáadása csak egy új l
 | M2 | **Felépítés** | `doboz.svg` + `allomas.svg`, alkatrész-kártyák, rétegszűrő, lábkiosztás-kiemelés | 3–4 nap |
 | M3 | **Szenzorok** | közös jelút-komponens, `kepletek.js` + tesztek, a 7 szenzor szimulátora | 4–5 nap |
 | M4 | **Működés** | ciklus-állapotgép, idővonal-lejátszó, LED mátrix, soros monitor, URL-összeállítás, forgatókönyvek | 4–5 nap |
-| M5 | **Energia + Adatút** | energia szimulátor, technológia-összehasonlító, élő/minta ThingSpeak grafikon | 3 nap |
+| M5 ✅ | **Energia + Adatút** | energia szimulátor, technológia-összehasonlító, élő/minta ThingSpeak grafikon | 3 nap |
 | M6 | **Csiszolás** | szótár-buborékok, mobil, kivetítő mód, akadálymentesség, diák-teszt, javítások | 2–3 nap |
 
 **Legkisebb bemutatható változat (MVP) = M1 + M2 + M4 egyszerűsítve** (forgatókönyvek nélkül) –
