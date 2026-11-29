@@ -16,6 +16,11 @@ A formátum: minden verziónál röviden, mi változott. Dátum: ÉÉÉÉ-HH-NN.
   víz → szenzor → feszültség → ADC (31 minta, nyesett átlag) → képlet → elküldött érték.
   pH kalibráló mini-játék (a 6,86-os puffer hibájával), és bemutató arról, miért kap egyszerre
   csak egy szenzor áramot.
+- **Működés – forgatókönyvek:** „Mi történjen ebben a negyedórában?” választó 8 esettel a firmware
+  kódja alapján: minden rendben, gyenge akku, kritikus akku (nem mér, nem küld), beázás,
+  elszakadt vízhőmérő (a pH / EC / O₂ 25 °C-kal számolva elcsúszik), nincs térerő (2 perc keresés,
+  sikertelen küldés, a mérés elveszik), bent maradt szerviz jumper, WiFi mód. A hibás alkatrész az
+  ábrán pirosan világít; az üzenet-panel mutatja, ha semmi sem ment el.
 - **Drága vagy olcsó?** fül: terepi és oktatási szenzorok ugyanabban a vízben (DS18B20 ↔ NTC,
   ipari pH ↔ vöröskáposzta ↔ tesztcsík, DFRobot TDS ↔ két csavar, SEN0189 ↔ LED + LDR), a
   `firmware/tesztek/07–10` képleteivel, árakkal, és a pontosság–precizitás különbségével.

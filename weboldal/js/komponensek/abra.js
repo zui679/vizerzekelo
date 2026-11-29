@@ -174,11 +174,13 @@ window.VE = window.VE || {};
       },
 
       // Lejátszás: mi kap áramot, mi dolgozik, merre folyik az áram
-      allapot(tap, dolgozik, aram) {
+      allapot(tap, dolgozik, aram, hibas) {
+        hibas = hibas || [];
         svg.classList.add("lejatszas");
         elemek.forEach((e) => {
           e.el.classList.toggle("bekapcsolva", tap.includes(e.kartya));
           e.el.classList.toggle("dolgozik", dolgozik.includes(e.kartya));
+          e.el.classList.toggle("hibas", hibas.includes(e.kartya));
         });
         Object.entries(vezetekek).forEach(([id, v]) => v.el.classList.toggle("aram", aram.includes(id)));
       },

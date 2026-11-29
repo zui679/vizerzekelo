@@ -254,3 +254,12 @@
 .gorgetes-tipp { display: none; font-size: .8rem; color: var(--szoveg-halvany); margin: 6px 4px 0; }
 @media (max-width: 700px) { .gorgetes-tipp { display: block; } }
 .url:empty { display: none; }
+
+/* ---------- forgatókönyvek ---------- */
+.forgatokonyv-sor { margin: 0 0 14px; }
+.forgatokonyvek { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.fk-gomb[aria-pressed="true"] { background: var(--kiemelt); border-color: var(--kiemelt); color: var(--kiemelt-szoveg); }
+.fk-gomb[aria-pressed="true"]:hover { color: var(--kiemelt-szoveg); }
+.fk-leiras { margin: 8px 0 0; font-size: .92rem; color: var(--szoveg-halvany); }
+.abra-svg.lejatszas .komp.hibas .komp-test { opacity: 1; stroke: var(--hiba); stroke-width: 4; filter: drop-shadow(0 0 7px var(--hiba)); }
+.abra-svg.lejatszas .komp.hibas .komp-nev, .abra-svg.lejatszas .komp.hibas .komp-al { opacity: 1; }
