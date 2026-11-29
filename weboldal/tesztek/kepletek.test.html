@@ -28,8 +28,9 @@
   <script src="../js/adatok/konstansok.js"></script>
   <script src="../js/fizika/kepletek.js"></script>
   <script src="../js/adatok/ciklus.js"></script>
+  <script src="../js/fizika/energia.js"></script>
   <script>
-    const F = VE.kepletek, G = F.GYARI;
+    const F = VE.kepletek, G = F.GYARI, E = VE.energiaKalk;
     const tesztek = [
       // [név, kapott, várt, tűrés]
       ["pH: kalibrációs pont pH 7 (1,500 V, 25 °C)", F.phFromVoltage(1.5, 25), 7, 1e-9],
@@ -77,6 +78,21 @@
       ["Káposzta (10): 10° (piros, „tekerve” 370°) → pH 2,22", F.kaposztaPh(10), 2.2222, 1e-4],
       ["Káposzta (10): 60° → pH 12 (a táblázat vége)", F.kaposztaPh(60), 12, 0],
       ["Káposzta: oda-vissza (pH 9,1)", F.kaposztaPh(F.kaposztaHue(9.1) % 360), 9.1, 1e-9],
+      // ---- energia (tools/energia_kalkulator.py – a várt értékek a Python programból) ----
+      ["Energia: GSM ciklus – Arduino (mWh)", E.ciklus(true).arduino * 1000, 11.029412, 1e-5],
+      ["Energia: GSM ciklus – szenzorok (mWh)", E.ciklus(true).szenzor * 1000, 0.735294, 1e-5],
+      ["Energia: GSM ciklus – modem (mWh)", E.ciklus(true).radio * 1000, 9.5, 1e-9],
+      ["Energia: WiFi ciklus összesen (mWh)", E.ciklus(false).ossz * 1000, 9.96732, 1e-5],
+      ["Energia: alvás naponta (Wh)", E.alvoWh(), 0.02664, 1e-9],
+      ["Energia: napi, 15 perc, GSM (Wh)", E.napi({ intervallum: 15, gsm: true }), 2.0680518, 1e-6],
+      ["Energia: napi, 30 perc, GSM (Wh)", E.napi({ intervallum: 30, gsm: true }), 1.0473459, 1e-6],
+      ["Energia: napi, 15 perc, WiFi (Wh)", E.napi({ intervallum: 15, gsm: false }), 0.9835027, 1e-6],
+      ["Energia: 2 cella, napfény nélkül (nap)", E.kibirja({ intervallum: 15, gsm: true, cellak: 2 }), 9.7328318, 1e-6],
+      ["Energia: 6 W, december (Wh/nap)", E.termeles(6, 11), 4.68, 1e-9],
+      ["Energia: 10 W, július (Wh/nap)", E.termeles(10, 6), 34.8, 1e-9],
+      ["Akku: 50 % → 3,82 V (táblázat)", E.feszultseg(50), 3.82, 1e-9],
+      ["Akku: 3,65 V → 20 %", E.socFeszhez(3.65), 20, 1e-9],
+      ["Akku: a napi termelés-profil összege 1", E.napProfil(11).reduce((a, b) => a + b, 0), 1, 1e-9],
     ];
 
     let jo = 0;

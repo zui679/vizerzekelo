@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/alap.css">
   <link rel="stylesheet" href="css/szakaszok.css">
   <link rel="stylesheet" href="css/szimulatorok.css">
+  <link rel="stylesheet" href="css/energia.css">
   <script>
     // A téma beállítása még a rajzolás előtt, hogy ne villanjon.
     try {
@@ -29,6 +30,7 @@
         <a href="#felepites">Felépítés</a>
         <a href="#szenzorok">Szenzorok</a>
         <a href="#mukodes">Működés</a>
+        <a href="#energia">Energia</a>
         <a href="#tovabb">Tovább</a>
       </nav>
       <button class="tema-gomb" id="tema-gomb" type="button" aria-label="Világos / sötét téma váltása">
@@ -243,7 +245,29 @@
       </div>
     </section>
 
-    <!-- ===================== 4. TOVÁBB ===================== -->
+    <!-- ===================== 5. ENERGIA ===================== -->
+    <section id="energia" class="szakasz">
+      <div class="szakasz-fej">
+        <p class="cimke">4. rész</p>
+        <h2>Energia – elég-e a napelem?</h2>
+        <p>A doboz egész évben napelemről és akkuról működik. Állítsd be, milyen gyakran mérjen, mekkora legyen a napelem és az akku – és nézd meg, kibírja-e a decemberi, ködös heteket.</p>
+      </div>
+      <div class="energia-racs">
+        <div class="panel energia-beall" id="energia-beall"></div>
+        <div class="energia-jobb">
+          <div class="e-mutatok" id="energia-mutatok"></div>
+          <div class="panel" id="energia-ciklus"></div>
+        </div>
+      </div>
+      <div class="panel e-blokk" id="energia-honapok"></div>
+      <div class="panel e-blokk" id="energia-akku"></div>
+      <div class="energia-also">
+        <div class="panel" id="energia-tpl"></div>
+        <div class="panel" id="energia-kviz"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. TOVÁBB ===================== -->
     <section id="tovabb" class="szakasz tovabb">
       <div class="szakasz-fej">
         <p class="cimke">Tovább</p>
@@ -287,6 +311,8 @@
   <script src="js/szimulatorok/olcso.js"></script>
   <script src="js/szakaszok/felepites.js"></script>
   <script src="js/szakaszok/mukodes.js"></script>
+  <script src="js/fizika/energia.js"></script>
+  <script src="js/szakaszok/energia.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

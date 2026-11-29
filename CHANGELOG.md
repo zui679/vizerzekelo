@@ -16,6 +16,13 @@ A formátum: minden verziónál röviden, mi változott. Dátum: ÉÉÉÉ-HH-NN.
   víz → szenzor → feszültség → ADC (31 minta, nyesett átlag) → képlet → elküldött érték.
   pH kalibráló mini-játék (a 6,86-os puffer hibájával), és bemutató arról, miért kap egyszerre
   csak egy szenzor áramot.
+- **Energia szakasz (4. rész):** „Elég-e a napelem?” – mérési időköz, GSM / WiFi, napelem (5/6/10 W),
+  akku (1–4 cella), hónap és ködös napok beállítása; mutatók (egy mérés, napi fogyasztás, termelés,
+  mérleg, tartalék napokban), a ciklus energiájának összetevői, a havi termelés és a fogyasztás
+  grafikonja (táblázatos nézettel), az akku töltöttsége napokra lebontva egy ködös időszakban
+  (AKKU_GYENGE és leállás jelölve), „Miért kell a TPL5110?” összevetés, napelem–töltő kvíz.
+  A `tools/energia_kalkulator.py` 1:1-ben JavaScriptben (`weboldal/js/fizika/energia.js`), 14 új
+  teszttel (összesen 58). A kalkulátor változásakor ezt is frissíteni kell.
 - **Működés – áramfelvétel-grafikon:** a lejátszó alatt az akkuból felvett áram lépésenként
   (Arduino, szenzorok, modem / WiFi), mozgó kurzorral, „most” és „eddig” (mWh) kijelzéssel, a
   ciklus és a nap becsült energiájával. Kiderül például, hogy térerő nélkül a 2 perces keresés

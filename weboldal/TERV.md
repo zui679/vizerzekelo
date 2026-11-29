@@ -233,6 +233,17 @@ A `tools/energia_kalkulator.py` logikájának JavaScript változata (azonos kons
 - Jól látható „becslés” címke: *„Ha megépült a doboz, a mért értékeket írjuk be a kalkulátorba és ide is.”*
 - A napelem–töltő párosítás (4.1.1) mint mini-kvíz: „Jó-e ez a panel ehhez a töltőhöz?” (Voc vs. max. bemenet).
 
+**✅ Elkészült** („4. rész – Energia”, `js/fizika/energia.js` + `js/szakaszok/energia.js`). A kalkulátor
+1:1-ben a Pythonból, 14 teszttel, amelyek várt értékei magából a `energia_kalkulator.py`-ból jönnek.
+Amit a tervhez képest pontosítottunk:
+- az akku-görbe óránkénti szimuláció: 3 normál nap, utána a ködös napok (a napelem kb. 10%-ot termel),
+  majd újra napsütés; a kritikus küszöb alatt a doboz nem mér (csak alvás + rövid akku-ellenőrzés),
+  és visszaáll, amikor feltöltődik – ahogy a `runCycle()` teszi;
+- a Li-ion feszültség–töltöttség táblázat és a nappalok hossza közelítő (az oldal jelzi);
+- „TPL5110 nélkül”: 30 mA-es Arduino-alvással számolunk (a docs/02 „több tíz mA”-je);
+- a grafikonok színei a dataviz alappaletta validált slotjai (`--e-*` tokenek), és ugyanezeket kapta
+  az áramfelvétel-grafikon is; keskeny képernyőn a nagy grafikonok görgethetők.
+
 ### 4.6 Adatút – a folyóparttól a grafikonig
 
 - Animált út: doboz → antenna → bázisállomás → internet → ThingSpeak → böngésző.
@@ -275,7 +286,7 @@ weboldal/
     │   └── szotar.js          ⏳ szótár bejegyzések
     ├── fizika/
     │   ├── kepletek.js        ✅ a sensors.cpp képletei 1:1-ben + a fordítottjuk a szimulációhoz
-    │   └── energia.js         ⏳ az energia_kalkulator.py logikája
+    │   └── energia.js         ✅ az energia_kalkulator.py logikája + akku-szimuláció, kvíz
     ├── komponensek/
     │   ├── abra.js            ✅ a belső ábra kirajzolása (Felépítés és Működés közös)
     │   ├── allomas.js         ✅ a külső nézet (parti állomás, vízszint csúszka)
@@ -288,12 +299,13 @@ weboldal/
         ├── felepites.js       ✅ kártyák, rétegszűrő, lábkiosztás, USE_DO kapcsoló
         ├── mukodes.js         ✅ ciklus-lejátszó (forgatókönyv-választó, idővonal, soros monitor, üzenet)
         ├── szenzorok.js       ✅ fülek, animációs ciklus; a szimulátorok bejegyzése
-        └── energia.js, adatut.js  ⏳
+        ├── energia.js         ✅ Energia szakasz: beállítások, mutatók, 3 grafikon, TPL5110, kvíz
+        └── adatut.js          ⏳
     szimulatorok/              ✅ szenzoronként egy fájl: vizho, ph, ec, zavarossag,
                                   oxigen, doboz, akku, olcso („Drága vagy olcsó?”)
                                   (új szenzor = új fájl + egy <script> sor)
 tesztek/
-    └── kepletek.test.html     ✅ böngészőben futó képlet-tesztek, 44 db (fájlból is megnyitható)
+    └── kepletek.test.html     ✅ böngészőben futó képlet- és energia-tesztek, 58 db (fájlból is megnyitható)
 ```
 
 **Fontos ábra-szabály:** az ábrák elemei nem kézzel rajzolt SVG-fájlok, hanem a

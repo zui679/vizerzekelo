@@ -1,0 +1,87 @@
+/* =====================================================================
+   4. rész: Energia
+   ===================================================================== */
+.energia-racs { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.energia-beall h3, .e-blokk h3, #energia-ciklus h3, #energia-tpl h3, #energia-kviz h3 { margin: 0 0 8px; }
+.energia-beall { display: flex; flex-direction: column; gap: 12px; }
+.energia-jobb { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.e-sor { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.e-select { font: inherit; font-size: .92rem; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--keret); background: var(--felulet); color: var(--szoveg); min-height: 36px; }
+.e-blokk { margin-top: 16px; }
+.energia-also { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; margin-top: 16px; }
+
+.e-mutatok { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.e-mutato { background: var(--felulet); border: 1px solid var(--keret); border-radius: var(--kerekites); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; box-shadow: var(--arnyek); }
+.e-m-cim { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--szoveg-halvany); }
+.e-m-ertek { font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.e-m-al { font-size: .82rem; color: var(--szoveg-halvany); }
+.e-mutato.rossz { border-left: 5px solid var(--hiba); }
+.e-mutato.figyel { border-left: 5px solid var(--figyelem); }
+.e-mutato.jo { border-left: 5px solid var(--siker); }
+
+.e-svg { width: 100%; height: auto; display: block; margin-top: 6px; font-family: var(--betu); }
+.e-felirat { font-size: 11px; fill: var(--szoveg-halvany); }
+.e-felirat.vastag { font-weight: 700; fill: var(--szoveg); }
+.e-ertek { font-size: 11px; font-weight: 700; fill: var(--szoveg); }
+.e-figy { font-size: 13px; fill: var(--hiba); }
+.e-racs { stroke: var(--keret); stroke-width: 1; }
+.e-tengely { stroke: var(--szoveg-halvany); stroke-width: 1; }
+.e-szelet { stroke: none; }
+.e-cimkek { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; margin-top: 4px; }
+.e-cimkek span, .e-jelmagy span { display: inline-flex; align-items: center; gap: 6px; }
+.e-cimkek i, .e-jelmagy i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+.e-jelmagy { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .85rem; margin-top: 6px; color: var(--szoveg-halvany); }
+.e-jelmagy i.vonal { height: 0; border-top: 2px dashed var(--szoveg); border-radius: 0; width: 20px; }
+.e-jelmagy i.vonal.figyel { border-top-color: var(--figyelem); }
+.e-jelmagy i.vonal.rossz { border-top-color: var(--hiba); }
+
+.e-oszlop { cursor: pointer; }
+.e-oszlop:focus { outline: none; }
+.e-oszlop-test { fill: var(--e-nap); }
+.e-oszlop:hover .e-oszlop-test, .e-oszlop:focus-visible .e-oszlop-test { filter: brightness(1.1); }
+.e-oszlop.kivalasztott .e-oszlop-test { stroke: var(--szoveg); stroke-width: 2; }
+.e-talalat { fill: transparent; }
+.e-fogy-vonal { stroke: var(--szoveg); stroke-width: 2; stroke-dasharray: 6 4; }
+.e-tabla { margin-top: 8px; font-size: .9rem; }
+.e-tabla summary { cursor: pointer; color: var(--kiemelt); }
+
+.e-kod { fill: var(--felulet-2); }
+.e-kuszob { stroke-width: 1.5; stroke-dasharray: 5 4; }
+.e-kuszob.figyel { stroke: var(--figyelem); }
+.e-kuszob.rossz { stroke: var(--hiba); }
+.e-akku-vonal { fill: none; stroke: var(--e-akku); stroke-width: 2; stroke-linejoin: round; }
+.e-esemeny { fill: var(--e-akku); stroke: var(--felulet); stroke-width: 2; }
+.e-kereszt { stroke: var(--szoveg-halvany); stroke-width: 1; }
+.e-kereszt-pont { fill: var(--e-akku); stroke: var(--felulet); stroke-width: 2; }
+.e-osszegzes { margin: 10px 0 0; font-weight: 600; }
+
+.e-hasonlit { display: grid; grid-template-columns: 9.5em 1fr auto; gap: 4px 10px; align-items: center; margin-top: 8px; font-size: .9rem; }
+.e-h-sav { height: 14px; background: var(--felulet-2); border-radius: 4px; overflow: hidden; }
+.e-h-sav span { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.e-h-vele, .e-h-nelkule { background: var(--e-arduino); }
+.e-h-nap { background: var(--e-nap); }
+.e-h-ertek { font-weight: 700; font-variant-numeric: tabular-nums; }
+.e-h-megj { grid-column: 2 / -1; font-size: .82rem; color: var(--szoveg-halvany); margin-top: -2px; }
+
+.e-kviz-valasz { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: .95rem; }
+.e-kviz-valasz.jo { background: color-mix(in srgb, var(--siker) 14%, transparent); border-left: 4px solid var(--siker); }
+.e-kviz-valasz.rossz { background: color-mix(in srgb, var(--hiba) 14%, transparent); border-left: 4px solid var(--hiba); }
+#energia-kviz .e-sor { margin-top: 8px; }
+
+.e-tipp {
+  position: fixed; z-index: 200; pointer-events: none; max-width: 260px;
+  background: var(--felulet); color: var(--szoveg); border: 1px solid var(--keret); border-radius: 8px;
+  box-shadow: var(--arnyek); padding: 8px 10px; font-size: .85rem; line-height: 1.4;
+}
+.e-tipp strong { display: block; margin-bottom: 2px; }
+
+@media (max-width: 900px) {
+  .energia-racs { grid-template-columns: 1fr; }
+}
+
+/* keskeny képernyőn a nagy grafikonok olvasható méretben maradnak, és oldalra görgethetők */
+.e-gorget { overflow-x: auto; }
+@media (max-width: 700px) {
+  .e-svg.szeles, .aram-svg { min-width: 600px; }
+  .e-gorget::after { content: "A grafikon oldalra görgethető ↔"; display: block; font-size: .78rem; color: var(--szoveg-halvany); margin-top: 4px; }
+}

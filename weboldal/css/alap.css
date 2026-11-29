@@ -213,3 +213,20 @@ code { font-family: var(--kod); font-size: .9em; background: var(--felulet-2); p
 /* ---------- lábléc ---------- */
 .lablec { border-top: 1px solid var(--keret); padding: 24px 16px 40px; text-align: center; color: var(--szoveg-halvany); font-size: .9rem; }
 .lablec p { max-width: 760px; margin: 0 auto; }
+
+/* ---------- adatgrafikonok színei (a dataviz alappaletta első három slotja + két egyedi
+   sorozat; világos és sötét módra külön, validálva: validate_palette.js) ---------- */
+:root {
+  --e-arduino: #2a78d6; --e-radio: #eb6834; --e-szenzor: #1baf7a;
+  --e-nap: #eda100; --e-akku: #6250d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --e-arduino: #3987e5; --e-radio: #d95926; --e-szenzor: #199e70;
+    --e-nap: #c98500; --e-akku: #9085e9;
+  }
+}
+:root[data-theme="dark"] {
+  --e-arduino: #3987e5; --e-radio: #d95926; --e-szenzor: #199e70;
+  --e-nap: #c98500; --e-akku: #9085e9;
+}
