@@ -1,0 +1,44 @@
+/* =====================================================================
+   5. rész: Adatút
+   ===================================================================== */
+.ut-fej { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.ut-fej h3 { margin: 0; }
+.ut-svg { min-height: 0; }
+.ut-vonal { fill: none; stroke: var(--szoveg-halvany); stroke-width: 3; }
+.ut-vonal.radio { stroke-dasharray: 3 7; stroke-linecap: round; }
+.ut-allomas { cursor: pointer; }
+.ut-allomas:focus { outline: none; }
+.ut-kor { fill: var(--felulet-2); stroke: var(--keret); stroke-width: 2; }
+.ut-allomas:hover .ut-kor, .ut-allomas:focus-visible .ut-kor { stroke: var(--kiemelt); }
+.ut-allomas.kivalasztott .ut-kor { stroke: var(--kiemelt); stroke-width: 4; fill: color-mix(in srgb, var(--kiemelt) 14%, var(--felulet)); }
+.ut-ikon { font-size: 24px; }
+.ut-csomag rect { fill: var(--kiemelt); }
+.ut-csomag text { fill: var(--kiemelt-szoveg); font-size: 11px; font-weight: 700; font-family: var(--kod); }
+.ut-info { margin-top: 8px; padding: 12px 14px; border-radius: 10px; background: var(--felulet-2); max-width: 900px; }
+.ut-info h4 { margin: 0 0 6px; }
+.ut-info p { margin: 0 0 8px; }
+.ut-info .kis-tabla { max-width: 360px; background: var(--felulet); }
+.ut-kod { background: var(--felulet) !important; }
+
+.tech-pont { cursor: pointer; }
+.tech-pont:focus { outline: none; }
+.tech-pont circle { fill: var(--szoveg-halvany); stroke: var(--felulet); stroke-width: 2; }
+.tech-pont.valasztott circle { fill: var(--kiemelt); }
+.tech-pont.kivezetes circle { fill: transparent; stroke: var(--szoveg-halvany); stroke-dasharray: 3 2; }
+.tech-nev { font-size: 13px; font-weight: 700; fill: var(--szoveg); }
+.tech-pont.kivezetes .tech-nev { fill: var(--szoveg-halvany); text-decoration: line-through; }
+.tech-pont:hover .tech-nev, .tech-pont:focus-visible .tech-nev { text-decoration: underline; }
+.tech-kartyak { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin-top: 10px; }
+.tech-kartya { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border: 1px solid var(--keret); border-radius: 10px; font-size: .88rem; transition: border-color .15s, background .15s; }
+.tech-kartya.valasztott { border-left: 5px solid var(--kiemelt); }
+.tech-kartya.kiemelt { border-color: var(--kiemelt); background: color-mix(in srgb, var(--kiemelt) 8%, transparent); }
+
+.adat-forras { font-size: .9rem; padding: 8px 12px; border-radius: 8px; margin: 8px 0 12px; }
+.adat-forras.minta { background: color-mix(in srgb, var(--figyelem) 12%, transparent); border-left: 4px solid var(--figyelem); }
+.adat-forras.elo { background: color-mix(in srgb, var(--siker) 12%, transparent); border-left: 4px solid var(--siker); }
+.mezo-valto { flex-wrap: wrap; }
+.adat-vonal { fill: none; stroke: var(--e-arduino); stroke-width: 2; stroke-linejoin: round; }
+.adat-pont { fill: var(--e-arduino); stroke: var(--felulet); stroke-width: 2; }
+.adat-stat { font-size: .9rem; margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+.adat-feladatok { margin: 0; padding-left: 1.3em; }
+.adat-feladatok li { margin-bottom: 6px; }
