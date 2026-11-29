@@ -13,9 +13,9 @@ window.VE = window.VE || {};
   const otVoltrol = (mA) => (mA * E.ARDUINO_V) / E.HATASFOK_5V / E.AKKU_V;   // 5 V-os mA → akku mA
 
   const RETEGEK = [
-    { id: "arduino", nev: "Arduino", szin: "--v-digitalis" },
-    { id: "szenzor", nev: "szenzorok", szin: "--v-analog" },
-    { id: "radio", nev: "modem / WiFi", szin: "--v-vbat" },
+    { id: "arduino", nev: "Arduino", szin: "--e-arduino" },
+    { id: "szenzor", nev: "szenzorok", szin: "--e-szenzor" },
+    { id: "radio", nev: "modem / WiFi", szin: "--e-radio" },
   ];
 
   // egy lépés áramfelvétele az akkuból, rétegenként (mA)
@@ -43,7 +43,7 @@ window.VE = window.VE || {};
         el("h3", null, ["Áramfelvétel az akkuból ", el("span", { class: "halvany", text: "(becslés)" })]),
         el("div", { class: "aram-mero" }, [most, eddig]),
       ]),
-      svg,
+      el("div", { class: "e-gorget" }, svg),
       el("div", { class: "aram-jelmagy" }, RETEGEK.map((r) => el("span", null, [el("i", { style: "background: var(" + r.szin + ")" }), r.nev]))),
       osszesito,
       el("p", { class: "megjegyzes", text: "A modem adáskor rövid ideig akár 2 A-t is felvesz – a grafikon az átlagot mutatja. A számok az energia-kalkulátor becslései (tools/energia_kalkulator.py); ha megépül a doboz, mérni kell." })

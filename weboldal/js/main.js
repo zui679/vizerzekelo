@@ -79,6 +79,7 @@
     VE.felepites.init();
     VE.szenzorok.init();
     VE.mukodes.init();
+    VE.energiaSzakasz.init();
     menuKovetes();
   }
 
