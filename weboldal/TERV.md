@@ -153,6 +153,12 @@ DFR0504 leválasztóval stabil. (Szemléltetés, nem valós mérésből – ezt 
 **Kiegészítő modul – oktatási szenzorok** (12. fejezet): egy „Drága vagy olcsó?” fül, ahol
 ugyanaz a mennyiség a terepi és a barkács szenzorral is „mérhető” (NTC, csavaros EC-elektróda,
 vöröskáposzta-színskála, LED+LDR zavarosság), a pontosság különbségével együtt.
+**✅ Elkészült** (`js/szimulatorok/olcso.js`): négy összevetés – hőmérséklet (DS18B20 ↔ NTC),
+pH (ipari szonda ↔ vöröskáposzta + TCS34725 ↔ tesztcsík), vezetőképesség (DFRobot TDS ↔ két
+csavar), zavarosság (SEN0189 ↔ LED + LDR) –, a barkács oldalon a `firmware/tesztek/07–10`
+programok képleteivel. Kipróbálható: alkatrész-tűrés, saját káposzta-táblázat, cellaállandó
+(csavartávolság) és kalibrálás, egyenáram okozta elmászás, LED színe, szobafény, differenciális
+mérés. „Mérd meg ötször!”: pontosság és precizitás különbsége pontdiagramon.
 
 ### 4.4 Működés – a mérési ciklus lejátszása (az oldal fő attrakciója)
 
@@ -268,9 +274,10 @@ weboldal/
         ├── szenzorok.js       ✅ fülek, animációs ciklus; a szimulátorok bejegyzése
         └── energia.js, adatut.js  ⏳
     szimulatorok/              ✅ szenzoronként egy fájl: vizho, ph, ec, zavarossag,
-                                  oxigen, doboz, akku (új szenzor = új fájl + egy <script> sor)
+                                  oxigen, doboz, akku, olcso („Drága vagy olcsó?”)
+                                  (új szenzor = új fájl + egy <script> sor)
 tesztek/
-    └── kepletek.test.html     ✅ böngészőben futó képlet-tesztek (fájlból is megnyitható)
+    └── kepletek.test.html     ✅ böngészőben futó képlet-tesztek, 44 db (fájlból is megnyitható)
 ```
 
 **Fontos ábra-szabály:** az ábrák elemei nem kézzel rajzolt SVG-fájlok, hanem a
@@ -350,8 +357,8 @@ ez már lefedi a két fő kérést: a felépítést és a vizualizált működé
 Az M4-ből még hátravan: forgatókönyv-választó, WiFi mód, áramfelvétel-grafikon.
 
 **M3 ✅ elkészült:** a 7 szimulátor, a közös jelút, a képletek + 29 teszt, a pH kalibráló
-mini-játék és a zavarás-bemutató. Ami a 4.3 pontból még hátravan: a „Drága vagy olcsó?”
-oktatási-szenzor fül. Megvalósítási részletek, amik a tervben nem szerepeltek:
+mini-játék és a zavarás-bemutató, valamint (külön lépésben) a „Drága vagy olcsó?” fül.
+Megvalósítási részletek, amik a tervben nem szerepeltek:
 - a szimulátor a „valódi” szenzor feszültségét a firmware képletének **fordítottjával**
   számolja ki, aztán az ADC (31 zajos minta, nyesett átlag) és a **firmware képlete** számol
   vissza – így a kerekítés, a zaj és a kalibrálási hiba ugyanúgy megjelenik, mint a valóságban;

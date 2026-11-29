@@ -130,6 +130,77 @@ VE.kepletek = (function () {
   // ---------------- akku ----------------
   function akkuFromA3(v) { return v * K.BATTERY_DIVIDER_RATIO; }
 
+  // =====================================================================
+  //  OKTATÁSI (barkács) szenzorok – a firmware/tesztek/ programjai alapján
+  //  (07_ntc_homero, 08_diy_vezetokepesseg, 09_diy_zavarossag, 10_kaposztas_ph)
+  // =====================================================================
+  const OKTATASI = Object.freeze({
+    NTC_R_FIX: 10000, NTC_R0: 10000, NTC_T0: 25, NTC_BETA: 3950,   // 07: R_FIX, R0, T0, BETA
+    EC_R_SOROS: 10000,                                              // 08: R_SOROS
+    // 10: SZIN_PH – színárnyalat (fok, a piros 360 fölé „tekerve”) → pH
+    SZIN_PH: [[375, 2], [330, 4], [290, 6], [260, 7], [220, 8], [170, 10], [90, 12]],
+  });
+
+  // 07: feszültségosztó → NTC ellenállás, majd a „béta” képlet
+  function ntcEllenallas(u, vref) { return OKTATASI.NTC_R_FIX * u / (vref - u); }
+  function ntcHom(r) {
+    const O = OKTATASI;
+    return 1 / (1 / (O.NTC_T0 + 273.15) + Math.log(r / O.NTC_R0) / O.NTC_BETA) - 273.15;
+  }
+  // (szimulációhoz) egy NTC ellenállása adott hőmérsékleten
+  function ntcR(T, r0, beta) {
+    const O = OKTATASI;
+    return (r0 || O.NTC_R0) * Math.exp((beta || O.NTC_BETA) * (1 / (T + 273.15) - 1 / (O.NTC_T0 + 273.15)));
+  }
+
+  // 08: a víz ellenállása a soros ellenálláson át (−1 = nem vezet)
+  function diyVizEllenallas(u, vref) {
+    if (u > vref - 0.02) return -1;
+    if (u < 0.001) u = 0.001;
+    return OKTATASI.EC_R_SOROS * u / (vref - u);
+  }
+  function diyVezetes(r) { return r > 0 ? 1e6 / r : 0; }   // µS
+
+  // 09: elnyelés a tiszta vízhez képest (%)
+  function ldrElnyeles(jel, tisztaJel) { return Math.max(0, 100 * (1 - jel / tisztaJel)); }
+
+  // 10: RGB → színárnyalat (fok); −1, ha szürke
+  function hueSzamol(r, g, b) {
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    if (d < 1e-6) return -1;
+    let h;
+    if (mx === r) h = 60 * (((g - b) / d) % 6);
+    else if (mx === g) h = 60 * ((b - r) / d + 2);
+    else h = 60 * ((r - g) / d + 4);
+    if (h < 0) h += 360;
+    return h;
+  }
+  // 10: lineáris interpoláció a táblázat szomszédos pontjai között
+  function kaposztaPh(hue) {
+    const T = OKTATASI.SZIN_PH;
+    if (hue < 30) hue += 360;
+    if (hue >= T[0][0]) return T[0][1];
+    for (let i = 1; i < T.length; i++) {
+      if (hue >= T[i][0]) {
+        const x = (hue - T[i][0]) / (T[i - 1][0] - T[i][0]);
+        return T[i][1] + x * (T[i - 1][1] - T[i][1]);
+      }
+    }
+    return T[T.length - 1][1];
+  }
+  // (szimulációhoz) a táblázat fordítva: pH → színárnyalat (a piros 360 fölött)
+  function kaposztaHue(ph) {
+    const T = OKTATASI.SZIN_PH;
+    if (ph <= T[0][1]) return T[0][0];
+    for (let i = 1; i < T.length; i++) {
+      if (ph <= T[i][1]) {
+        const x = (ph - T[i - 1][1]) / (T[i][1] - T[i - 1][1]);
+        return T[i - 1][0] + x * (T[i][0] - T[i - 1][0]);
+      }
+    }
+    return T[T.length - 1][0];
+  }
+
   return {
     ADC_MAX, GYARI, DO_TABLE,
     adcSzam, adcFesz, nyesettAtlag, levaltNakTunik,
@@ -139,5 +210,7 @@ VE.kepletek = (function () {
     doTelitett, doFromVoltage, doFesz,
     ds18b20Nyers, ds18b20Hom,
     akkuFromA3,
+    OKTATASI, ntcEllenallas, ntcHom, ntcR, diyVizEllenallas, diyVezetes, ldrElnyeles,
+    hueSzamol, kaposztaPh, kaposztaHue,
   };
 })();
