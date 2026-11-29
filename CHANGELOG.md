@@ -16,6 +16,11 @@ A formátum: minden verziónál röviden, mi változott. Dátum: ÉÉÉÉ-HH-NN.
   víz → szenzor → feszültség → ADC (31 minta, nyesett átlag) → képlet → elküldött érték.
   pH kalibráló mini-játék (a 6,86-os puffer hibájával), és bemutató arról, miért kap egyszerre
   csak egy szenzor áramot.
+- **Működés – áramfelvétel-grafikon:** a lejátszó alatt az akkuból felvett áram lépésenként
+  (Arduino, szenzorok, modem / WiFi), mozgó kurzorral, „most” és „eddig” (mWh) kijelzéssel, a
+  ciklus és a nap becsült energiájával. Kiderül például, hogy térerő nélkül a 2 perces keresés
+  miatt kb. háromszor annyit fogyaszt a doboz. A számok a `tools/energia_kalkulator.py`
+  becslései (`weboldal/js/adatok/konstansok.js`, `VE.energia`) – a kalkulátorral együtt frissítendők.
 - **Működés – forgatókönyvek:** „Mi történjen ebben a negyedórában?” választó 8 esettel a firmware
   kódja alapján: minden rendben, gyenge akku, kritikus akku (nem mér, nem küld), beázás,
   elszakadt vízhőmérő (a pH / EC / O₂ 25 °C-kal számolva elcsúszik), nincs térerő (2 perc keresés,

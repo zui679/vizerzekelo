@@ -263,3 +263,22 @@
 .fk-leiras { margin: 8px 0 0; font-size: .92rem; color: var(--szoveg-halvany); }
 .abra-svg.lejatszas .komp.hibas .komp-test { opacity: 1; stroke: var(--hiba); stroke-width: 4; filter: drop-shadow(0 0 7px var(--hiba)); }
 .abra-svg.lejatszas .komp.hibas .komp-nev, .abra-svg.lejatszas .komp.hibas .komp-al { opacity: 1; }
+
+/* ---------- áramfelvétel-grafikon ---------- */
+.aram-panel { margin-top: 16px; }
+.aram-fej { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.aram-fej h3 { margin: 0; }
+.aram-mero { display: flex; gap: 14px; font-family: var(--kod); font-weight: 700; font-variant-numeric: tabular-nums; }
+.aram-eddig { color: var(--szoveg-halvany); }
+.aram-svg { width: 100%; height: auto; display: block; margin-top: 8px; font-family: var(--betu); }
+.aram-svg .szim-felirat { font-size: 11px; fill: var(--szoveg-halvany); }
+.aram-svg .tengely { stroke: var(--szoveg-halvany); stroke-width: 1; }
+.aram-racs { stroke: var(--keret); stroke-width: 1; }
+.aram-sav { opacity: .85; }
+.aram-cimke { font-size: 10px; fill: var(--szoveg); }
+.aram-takaro { fill: var(--felulet); opacity: .65; }
+.aram-kurzor { stroke: var(--szoveg); stroke-width: 2; }
+.aram-jelmagy { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; margin-top: 6px; }
+.aram-jelmagy span { display: inline-flex; align-items: center; gap: 6px; }
+.aram-jelmagy i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+.aram-osszesito { margin: 10px 0 0; font-size: .95rem; }

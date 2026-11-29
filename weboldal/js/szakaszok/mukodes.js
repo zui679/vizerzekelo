@@ -11,7 +11,7 @@ window.VE = window.VE || {};
   const MIN_LEPES_MS = 1300; // a nagyon rövid lépések is látszódjanak
 
   let abra, matrix, lepesek = [], idx = 0, fut = false, seb = 3;
-  let c = null, fk = "ok";   // a mostani ciklus (VE.ciklus eredménye) és a forgatókönyv
+  let c = null, fk = "ok", aram = null;   // a mostani ciklus (VE.ciklus eredménye) és a forgatókönyv
   let kezdet = 0, kiirtSorok = 0, aktSorok = [], raf = null;
   let szunetArany = null;   // ha lejátszás közben állítottuk meg: hol tartott a lépés
   const dom = {};
@@ -34,6 +34,7 @@ window.VE = window.VE || {};
 
   function idoKiir(i, arany) {
     const l = lepesek[i];
+    if (aram) aram.mutat(i, arany);
     if (l.gyorsitott) {
       const mp = Math.round(l.ido_s * arany);
       dom.ido.textContent = "alvás " + Math.floor(mp / 60) + ":" + String(mp % 60).padStart(2, "0");
@@ -248,6 +249,7 @@ window.VE = window.VE || {};
     megallit();
     c = VE.ciklus(VE.allapot.useDO, fk);
     lepesek = c.lepesek;
+    aram.beallit(lepesek, c.gsm);
     idovonalEpit();
     ugrik(0, false);
     gombFrissit();
@@ -273,6 +275,7 @@ window.VE = window.VE || {};
       });
       abra.oldottOxigen(VE.allapot.useDO);
       matrix = VE.ledMatrix(document.getElementById("ledmatrix"));
+      aram = VE.aramGrafikon(document.getElementById("aram-grafikon"));
 
       dom.inditas.addEventListener("click", () => (fut ? megallit() : indit()));
       dom.vissza.addEventListener("click", () => { megallit(); ugrik(idx - 1, false); });
