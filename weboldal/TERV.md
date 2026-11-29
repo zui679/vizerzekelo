@@ -202,6 +202,21 @@ már megismert belső ábrán:
 > A forgatókönyvek viselkedését a `vizerzekelo.ino` / `transport.cpp` / `sensors.cpp` alapján kell
 > pontosan leírni; ahol bizonytalan, ott a kódot olvassuk, nem találgatunk.
 
+**✅ Elkészült** (`js/adatok/ciklus.js` → `VE.ciklus(useDO, forgatókönyv)`), mind a 8 forgatókönyv a
+firmware kódja alapján – amit a kódból tudtunk meg, és a tervben még nem szerepelt:
+- **Kritikus akku:** a modem be sem kapcsol (a `transportPrepare()` az akku-ellenőrzés után jön);
+  4 lépés, X ikon 1,5 s-ig, minden mező „nem mért”.
+- **Vízhőmérő:** a 25 °C-os számolás miatt a pH alig (7,86 → 7,82), az EC sokat (412 → 312 µS/cm),
+  az oldott oxigén nagyon (9,8 → 5,4 mg/l) csúszik el – a lejátszó ki is írja.
+- **Nincs térerő:** `MODEM_REG_TIMEOUT_MS` = 2 perc keresés (a lejátszás ezt kb. 9 s-ra gyorsítja,
+  `max_ms`), utána szabályos modem-leállítás és „SIKERTELEN”. A firmware nem tárolja el a mérést:
+  a grafikonon egy pont hiányozni fog.
+- **Jumper:** csak akkor van SZERVIZ_JUMPER, ha egy korábbi szerviz alkalom után „zárolva” maradt
+  (`service.cpp`, EEPROM lockout) – a doboz ilyenkor nem lép szerviz módba, hanem mér.
+- **WiFi mód:** nincs modem-indítás és -leállítás; a 8. mezőbe a WiFi RSSI kerül; a küszöbök
+  alacsonyabbak (3,50 / 3,30 V). Az ábrán új, szaggatott „WiFi” kapcsolat az Arduinótól a felhőig.
+- A hibás alkatrész az ábrán **pirosan** világít (akku, BME280, vízhőmérő, antenna, jumper).
+
 ### 4.5 Energia – napelem és akku szimulátor
 
 A `tools/energia_kalkulator.py` logikájának JavaScript változata (azonos konstansokkal).
@@ -256,7 +271,7 @@ weboldal/
     ├── adatok/
     │   ├── konstansok.js      ✅ config.h-ból átvett számok (küszöbök, ADC, időzítések)
     │   ├── komponensek.js     ✅ alkatrész-kártyák + a belső ábra koordinátái + lábkiosztás
-    │   ├── ciklus.js          ✅ a mérési ciklus lépései, soros kiírások, ThingSpeak mezők
+    │   ├── ciklus.js          ✅ a mérési ciklus lépései 8 forgatókönyvvel, soros kiírások, ThingSpeak mezők
     │   └── szotar.js          ⏳ szótár bejegyzések
     ├── fizika/
     │   ├── kepletek.js        ✅ a sensors.cpp képletei 1:1-ben + a fordítottjuk a szimulációhoz
@@ -270,7 +285,7 @@ weboldal/
     │   └── grafikon.js, buborek.js   ⏳
     └── szakaszok/
         ├── felepites.js       ✅ kártyák, rétegszűrő, lábkiosztás, USE_DO kapcsoló
-        ├── mukodes.js         ✅ ciklus-lejátszó (idővonal, soros monitor, üzenet)
+        ├── mukodes.js         ✅ ciklus-lejátszó (forgatókönyv-választó, idővonal, soros monitor, üzenet)
         ├── szenzorok.js       ✅ fülek, animációs ciklus; a szimulátorok bejegyzése
         └── energia.js, adatut.js  ⏳
     szimulatorok/              ✅ szenzoronként egy fájl: vizho, ph, ec, zavarossag,
@@ -354,7 +369,7 @@ soros kiírás, AT parancs), így új forgatókönyv hozzáadása csak egy új l
 
 **Legkisebb bemutatható változat (MVP) = M1 + M2 + M4 egyszerűsítve** (forgatókönyvek nélkül) –
 ez már lefedi a két fő kérést: a felépítést és a vizualizált működést. **✅ Elkészült.**
-Az M4-ből még hátravan: forgatókönyv-választó, WiFi mód, áramfelvétel-grafikon.
+Az M4-ből a forgatókönyv-választó és a WiFi mód ✅ elkészült; még hátravan: az áramfelvétel-grafikon.
 
 **M3 ✅ elkészült:** a 7 szimulátor, a közös jelút, a képletek + 29 teszt, a pH kalibráló
 mini-játék és a zavarás-bemutató, valamint (külön lépésben) a „Drága vagy olcsó?” fül.

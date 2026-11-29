@@ -363,6 +363,7 @@ VE.belsoAbra = {
     { id: "v-d9", tipus: "digitalis", d: "M720 370 H990", kartyak: ["modem", "arduino"], cimke: { x: 850, y: 363, szoveg: "PWRKEY (NPN-en át)" } },
     { id: "v-antenna", tipus: "kabel", d: "M1160 300 H1196", kartyak: ["modem", "antenna"] },
     { id: "v-radio", tipus: "radio", d: "M1224 200 C1224 140 1205 100 1170 78", kartyak: ["antenna", "felho"] },
+    { id: "v-wifi", tipus: "radio", d: "M706 200 C720 130 860 70 988 52", kartyak: ["felho", "arduino"], cimke: { x: 830, y: 96, szoveg: "WiFi (iskolai teszt)" } },
     { id: "v-qwiic", tipus: "i2c", d: "M480 184 V200", kartyak: ["bme280", "arduino"] },
     { id: "v-d2", tipus: "digitalis", d: "M640 184 V200", kartyak: ["jumper", "arduino"] },
     { id: "v-d4", tipus: "digitalis", d: "M415 440 V455 H330 V716", kartyak: ["ds18b20", "arduino"], cimke: { x: 372, y: 470, szoveg: "1-Wire" } },

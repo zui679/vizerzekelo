@@ -1,29 +1,29 @@
 // =====================================================================
-//  2. rész: MŰKÖDÉS – a mérési ciklus lejátszása
-//  Az adatok: VE.ciklusLepesek (js/adatok/ciklus.js)
+//  3. rész: MŰKÖDÉS – a mérési ciklus lejátszása, forgatókönyvekkel
+//  Az adatok: VE.ciklus, VE.forgatokonyvek (js/adatok/ciklus.js)
 // =====================================================================
 window.VE = window.VE || {};
 
 (function () {
   const el = (t, a, g) => VE.el(t, a, g);
 
-  // Melyik lépés után melyik mező értéke ismert (transport.cpp mezőszámai)
-  const MEZO_LEPES = { akku: [6], vizho: [1], doboz: [7], ph: [2], ec: [3], zavarossag: [4], do: [5], jel: [8] };
   const ALVAS_MS = 3000;     // az alvás lejátszása (gyorsítva)
   const MIN_LEPES_MS = 1300; // a nagyon rövid lépések is látszódjanak
 
   let abra, matrix, lepesek = [], idx = 0, fut = false, seb = 3;
+  let c = null, fk = "ok";   // a mostani ciklus (VE.ciklus eredménye) és a forgatókönyv
   let kezdet = 0, kiirtSorok = 0, aktSorok = [], raf = null;
   let szunetArany = null;   // ha lejátszás közben állítottuk meg: hol tartott a lépés
   const dom = {};
 
   // ---------- segédek ----------
-  function lepesIdo(l) { return l.gyorsitott ? ALVAS_MS : Math.max(MIN_LEPES_MS, (l.ido_s * 1000) / seb); }
-
-  function sorokFor(l) {
-    if (typeof l.soros === "function") return l.soros(VE.uzenetUrl(VE.allapot.useDO));
-    return l.soros || [];
+  // a hosszú várakozások (pl. 2 perc hálózatkeresés) lejátszása legfeljebb max_ms
+  function lepesIdo(l) {
+    if (l.gyorsitott) return ALVAS_MS;
+    return Math.min(l.max_ms || Infinity, Math.max(MIN_LEPES_MS, (l.ido_s * 1000) / seb));
   }
+
+  function sorokFor(l) { return l.soros || []; }
 
   // a kezdéstől (ébredéstől) eltelt idő az adott lépés elején
   function idoElotte(i) {
@@ -53,24 +53,29 @@ window.VE = window.VE || {};
   }
 
   // ---------- az elküldött üzenet panel ----------
-  function ismertMezok(i) {
+  // k = az utolsó TELJESEN lefutott lépés indexe
+  function ismertMezok(k) {
     const ismert = new Set();
-    for (let j = 0; j <= i; j++) (MEZO_LEPES[lepesek[j].id] || []).forEach((m) => ismert.add(m));
+    for (let j = 0; j <= k; j++) (lepesek[j].mezok || []).forEach((m) => ismert.add(m));
     return ismert;
   }
+  const lefutott = (k, feltetel) => lepesek.some((l, j) => j <= k && feltetel(l));
 
   function uzenetFrissit(i, lepesVege) {
-    const useDO = VE.allapot.useDO;
-    // az aktuális lépés mezője csak a lépés végén lesz ismert
-    const ismert = ismertMezok(lepesVege ? i : i - 1);
-    const eredmenyUtan = lepesek.findIndex((l) => l.id === "eredmeny") <= (lepesVege ? i : i - 1);
-    dom.mezok.replaceChildren(...VE.uzenetMezok(useDO).map((m) => {
+    const k = lepesVege ? i : i - 1;     // az aktuális lépés mezője csak a lépés végén lesz ismert
+    const ismert = ismertMezok(k);
+    const eredmenyUtan = lefutott(k, (l) => l.id === "eredmeny");
+    const zaroUtan = lefutott(k, (l) => l.zaro);
+    const nemMert = c.kimenet === "nem-mer" && zaroUtan;
+
+    dom.mezok.replaceChildren(...c.mezok.map((m) => {
       let ertek, hianyzik = false;
-      if (m.ertek === null) {
-        hianyzik = true;
-        ertek = eredmenyUtan ? "kimarad" : "…";
-      } else ertek = ismert.has(m.mezo) ? m.ertek.replace(".", ",") + (m.egyseg ? " " + m.egyseg : "") : "…";
-      return el("li", { class: hianyzik ? "hianyzik" : null, title: hianyzik && eredmenyUtan ? m.hianyMiert : null }, [
+      if (nemMert) { hianyzik = true; ertek = "nem mért"; }
+      else if (m.ertek === null) { hianyzik = true; ertek = eredmenyUtan || ismert.has(m.mezo) ? "kimarad" : "…"; }
+      else if (ismert.has(m.mezo)) ertek = m.ertek.replace(".", ",") + (m.egyseg ? " " + m.egyseg : "");
+      else if (zaroUtan) { hianyzik = true; ertek = "—"; }   // nem jutott el idáig (pl. nincs térerő → nincs jelerősség)
+      else ertek = "…";
+      return el("li", { class: hianyzik ? "hianyzik" : null, title: hianyzik && ertek === "kimarad" ? m.hianyMiert : null }, [
         el("span", { class: "kod", text: "field" + m.mezo }),
         el("span", { text: m.nev }),
         el("span", { class: "ertek", text: ertek }),
@@ -78,30 +83,42 @@ window.VE = window.VE || {};
     }));
 
     const kuldesIdx = lepesek.findIndex((l) => l.uzenet);
-    const elkuldve = i > kuldesIdx || (i === kuldesIdx && lepesVege);
-    const kuldesAlatt = i === kuldesIdx && !lepesVege;
-    if (i >= kuldesIdx) {
-      dom.url.replaceChildren(...urlReszek(useDO));
-      dom.allapot.textContent = elkuldve ? "✔ Megérkezett – a szerver 200-as kóddal (OK) válaszolt." : "Úton a ThingSpeak felé…";
-      dom.allapot.style.color = elkuldve ? "var(--siker)" : "";
-    } else {
-      dom.url.replaceChildren();
-      dom.allapot.textContent = "Az értékek a mérés során gyűlnek, a küldéskor állnak össze egyetlen URL-lé.";
-      dom.allapot.style.color = "";
+    dom.allapot.style.color = "";
+    dom.url.replaceChildren();
+    dom.url.style.background = "transparent";
+    if (c.kimenet !== "elkuldve") {
+      if (zaroUtan) {
+        dom.allapot.textContent = c.zaro;
+        dom.allapot.style.color = "var(--hiba)";
+      } else {
+        dom.allapot.textContent = "Az értékek a mérés során gyűlnek, a küldéskor állnak össze egyetlen URL-lé.";
+      }
+      return;
     }
-    dom.url.style.background = kuldesAlatt || elkuldve ? "var(--felulet-2)" : "transparent";
+    const elkuldve = i > kuldesIdx || (i === kuldesIdx && lepesVege);
+    if (i >= kuldesIdx) {
+      dom.url.replaceChildren(...urlReszek());
+      dom.url.style.background = "var(--felulet-2)";
+      dom.allapot.textContent = elkuldve
+        ? "✔ Megérkezett – a szerver 200-as kóddal (OK) válaszolt." + (c.statusz !== "OK" ? " A status mezőben: " + c.statusz + "." : "")
+        : "Úton a ThingSpeak felé…";
+      if (elkuldve) dom.allapot.style.color = "var(--siker)";
+    } else {
+      dom.allapot.textContent = "Az értékek a mérés során gyűlnek, a küldéskor állnak össze egyetlen URL-lé.";
+    }
   }
 
   // Az URL részekre bontva, hogy a mezők kiemelhetők legyenek
-  function urlReszek(useDO) {
+  function urlReszek() {
     const reszek = [el("span", { class: "halvany", text: "http://api.thingspeak.com/update?api_key=" }), el("span", { text: "ÍRÁSI_KULCS" })];
-    VE.uzenetMezok(useDO).forEach((m) => {
+    c.mezok.forEach((m) => {
       if (m.ertek === null) return;
       reszek.push(el("span", { class: "halvany", text: "&" }));
       reszek.push(el("span", { class: "mezo", style: "background: color-mix(in srgb, var(--v-uart) 16%, transparent)", text: "field" + m.mezo + "=" + m.ertek }));
     });
     reszek.push(el("span", { class: "halvany", text: "&" }));
-    reszek.push(el("span", { class: "mezo", style: "background: color-mix(in srgb, var(--siker) 22%, transparent)", text: "status=OK" }));
+    const ok = c.statusz === "OK";
+    reszek.push(el("span", { class: "mezo", style: "background: color-mix(in srgb, var(" + (ok ? "--siker" : "--hiba") + ") 22%, transparent)", text: "status=" + c.statusz.replace(/ /g, "%20") }));
     return reszek;
   }
 
@@ -132,7 +149,7 @@ window.VE = window.VE || {};
   // ---------- egy lépés megjelenítése ----------
   function lepesMutat(i) {
     const l = lepesek[i];
-    abra.allapot(l.tap, l.dolgozik, l.aram);
+    abra.allapot(l.tap, l.dolgozik, l.aram, l.hibas || []);
     const ikon = l.tap.includes("arduino") ? l.ikon : "NONE";
     abra.led(ikon);
     matrix.mutat(ikon);
@@ -229,7 +246,8 @@ window.VE = window.VE || {};
 
   function epit() {
     megallit();
-    lepesek = VE.ciklusLepesek(VE.allapot.useDO);
+    c = VE.ciklus(VE.allapot.useDO, fk);
+    lepesek = c.lepesek;
     idovonalEpit();
     ugrik(0, false);
     gombFrissit();
@@ -270,6 +288,23 @@ window.VE = window.VE || {};
           document.querySelectorAll("[data-seb]").forEach((g) => g.setAttribute("aria-pressed", String(g === b)));
         });
       });
+
+      // forgatókönyv-választó
+      const fkTarolo = document.getElementById("forgatokonyvek");
+      const fkLeiras = document.getElementById("fk-leiras");
+      VE.forgatokonyvek.forEach((f) => {
+        const b = el("button", { type: "button", class: "kis-gomb fk-gomb", "aria-pressed": String(f.id === fk), "data-fk": f.id }, [
+          el("span", { "aria-hidden": "true", text: f.ikon + " " }), f.nev,
+        ]);
+        b.addEventListener("click", () => {
+          fk = f.id;
+          fkTarolo.querySelectorAll("button").forEach((g) => g.setAttribute("aria-pressed", String(g.dataset.fk === fk)));
+          fkLeiras.textContent = f.leiras;
+          epit();
+        });
+        fkTarolo.appendChild(b);
+      });
+      fkLeiras.textContent = VE.forgatokonyvek[0].leiras;
 
       VE.on("do-valtozott", (be) => { abra.oldottOxigen(be); epit(); });
 
