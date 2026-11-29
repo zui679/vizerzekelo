@@ -36,6 +36,20 @@ VE.konstansok = {
   MODEM_EARLY_START: true,             // config.h: MODEM_EARLY_START
 };
 
+// Becsült áramfelvételek – tools/energia_kalkulator.py és hardware/bekotes.md 3. pont.
+// HA A KALKULÁTOR VÁLTOZIK, EZT IS FRISSÍTENI KELL!  (Mind becslés: a dobozt még nem mértük meg.)
+VE.energia = {
+  ARDUINO_V: 5.0, ARDUINO_MA: 90,      // energia_kalkulator.py: ARDUINO_V, ARDUINO_MA (WiFi rádió nélkül)
+  HATASFOK_5V: 0.85,                   // HATASFOK_5V: akku → 5 V átalakítás
+  AKKU_V: 3.7,                         // AKKU_V
+  MODEM_MA: 150,                       // MODEM_MA: átlag csatlakozás + küldés alatt (csúcsban 2 A!)
+  WIFI_MA: 80,                         // WiFi módban a rádió kb. +80 mA az 5 V-on
+  ALVO_MA: 0.3,                        // ALVO_MA: töltésvezérlő, osztó, TPL5110
+  // szenzorok az 5 V-os ágon (bekotes.md, „Terhelés” oszlop)
+  SZENZOR_MA: { ph: 10, ec: 5, zavarossag: 40, do: 5 },
+  MERES_NAPONTA: 96,                   // 15 percenként
+};
+
 // A projekt tárhelye – a kártyák és a „Tovább” rész linkjei ide mutatnak.
 VE.REPO_URL = "https://github.com/zui679/vizerzekelo/blob/main/";
 VE.repoLink = function (utvonal) { return VE.REPO_URL + utvonal; };

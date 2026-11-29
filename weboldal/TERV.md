@@ -280,6 +280,7 @@ weboldal/
     │   ├── abra.js            ✅ a belső ábra kirajzolása (Felépítés és Működés közös)
     │   ├── allomas.js         ✅ a külső nézet (parti állomás, vízszint csúszka)
     │   ├── ledmatrix.js       ✅ 12×8 LED mátrix, ikonok a status.cpp-ből
+    │   ├── aramgrafikon.js    ✅ áramfelvétel a ciklus alatt (becslés), mWh / nap
     │   ├── jelut.js           ✅ a közös „jelút” sáv (víz → szenzor → V → ADC → képlet → érték)
     │   ├── szimkellekek.js    ✅ csúszka, gombsor, tartomány-sáv, részecskék, ADC minták zajjal
     │   └── grafikon.js, buborek.js   ⏳
@@ -369,7 +370,10 @@ soros kiírás, AT parancs), így új forgatókönyv hozzáadása csak egy új l
 
 **Legkisebb bemutatható változat (MVP) = M1 + M2 + M4 egyszerűsítve** (forgatókönyvek nélkül) –
 ez már lefedi a két fő kérést: a felépítést és a vizualizált működést. **✅ Elkészült.**
-Az M4-ből a forgatókönyv-választó és a WiFi mód ✅ elkészült; még hátravan: az áramfelvétel-grafikon.
+Az M4 maradéka is ✅ elkészült: forgatókönyv-választó, WiFi mód és áramfelvétel-grafikon
+(`js/komponensek/aramgrafikon.js`: az akkuból felvett áram lépésenként, rétegezve – Arduino,
+szenzorok, modem/WiFi –, a ciklus és a nap becsült energiája; a számok a `tools/energia_kalkulator.py`
+becsléseiből, `VE.energia` a `konstansok.js`-ben).
 
 **M3 ✅ elkészült:** a 7 szimulátor, a közös jelút, a képletek + 29 teszt, a pH kalibráló
 mini-játék és a zavarás-bemutató, valamint (külön lépésben) a „Drága vagy olcsó?” fül.
