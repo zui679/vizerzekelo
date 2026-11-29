@@ -1,15 +1,19 @@
 # Beszerzési források
 
-> **Állapot:** 2026. november 15-én ellenőrizve. Az árak és a készlet gyorsan változnak, ezért
-> rendelés előtt mindig nézd meg a termékoldalt!
+> **Állapot:** az oktatási készletet 2026. november 15-én, a terepi dobozt 2026. november 29-én
+> ellenőriztük. Az árak és a készlet gyorsan változnak, ezért rendelés előtt mindig nézd meg a
+> termékoldalt!
 >
 > A HESTORE **nettó** árakat mutat, ezeket 27 % áfával számoltuk át bruttóra (kerekítve).
 > A szállítási díj sehol sincs benne.
 
-Jelenleg az **iskolai (oktatási) készlet** forrásai vannak itt, vagyis az
-[alkatrészlista 8. pontja](alkatreszlista.md#8-oktatási--bemutató-szenzorok-opcionális) és a
-[12.8 fejezet](../docs/12_oktatasi_szenzorok.md#128-ajánlott-oktatási-készlet-csoportonként)
-tételei. A terepi doboz forrásai később kerülnek ide.
+A fájl két részből áll:
+
+- **Iskolai (oktatási) készlet** (alább, 1–5. pont): az
+  [alkatrészlista 8. pontja](alkatreszlista.md#8-oktatási--bemutató-szenzorok-opcionális) és a
+  [12.8 fejezet](../docs/12_oktatasi_szenzorok.md#128-ajánlott-oktatási-készlet-csoportonként)
+  tételei.
+- **[Terepi doboz](#terepi-doboz)** (T1–T7. pont): az alkatrészlista 1–7. pontja.
 
 ## Összefoglaló: honnan mit?
 
@@ -109,3 +113,138 @@ számol. A HESTORE-ban csak **6,86-os** por van, és ha ezt „7-esnek” haszn�
 | **Összesen (szállítás nélkül)** | **≈ 81 500 Ft** |
 
 *(Az Arduino UNO R4 WiFi lapok nincsenek benne, mert ezek az iskolában megvannak.)*
+
+---
+
+# Terepi doboz
+
+## Összefoglaló: honnan mit?
+
+| Bolt | Mit veszünk ott? | Kb. bruttó összeg |
+|---|---|---|
+| **[HESTORE](https://www.hestore.hu)** | akkuk, napelemek, apró alkatrészek, tömszelencék, kábel, antenna, szintillesztő, próbapanel | **≈ 50 500 Ft** |
+| **[DigiKey Magyarország](https://www.digikey.hu)** | a DFRobot szenzorok, leválasztó, napelemes töltő, TPL5110 időzítő, Qwiic BME280, nyomáskiegyenlítő szelep | **≈ 58 000 Ft** (DO szenzor nélkül) |
+| **[Hanna Instruments Magyarország](https://hannainst.hu)** | EC kalibráló oldat; pH puffer és tárolóoldat (ha az oktatási készlethez még nem vettétek) | 9 200 – 22 100 Ft |
+| **külföldi webshop** (pl. a Waveshare saját boltja vagy AliExpress) | **A7670E LTE modem panel**: magyar boltban nem találtuk | ≈ 8 000 – 15 000 Ft (a [BOM](alkatreszlista.md) becslése) |
+| villanyszerelési bolt, barkácsáruház | doboz, PVC cső, bilincsek, gégecső, szögvas, műgyanta, szilikon, szilikagél | ≈ 20 000 – 25 000 Ft |
+
+**Mi hiányzik a magyar boltokból?**
+
+- **A7670E modem:** sem a HESTORE, sem a DigiKey, sem a MálnaPC, sem a RPiBolt nem árul ilyet.
+  A HESTORE-ban csak drága, más felépítésű SIM7600 panelek vannak (Raspberry Pi HAT, kb.
+  47 000 Ft nettó), ezek nem illenek a kapcsolásunkhoz. Ha a doboz **iskolai WiFi** hatótávolságán
+  belül lesz, a modem el is hagyható (a firmware WiFi módban is küld).
+- **Waveshare Solar Power Manager (C):** nem kapható Magyarországon, ezért a DFRobot DFR0559
+  töltőt választottuk (lásd T3).
+- **DFRobot pH Pro Kit (SEN0169-V2):** a DigiKey-nél most **nincs raktáron** (gyártói átfutás
+  kb. 9 hét). Érdemes az RS Components magyar oldalán is megnézni (RS cikkszám: 216-3779), ezt
+  automatikusan nem tudtuk ellenőrizni.
+
+> **Tipp:** a DigiKey **28 000 Ft felett ingyen szállít**, alatta 6 000 Ft a díj. UPS-szel a
+> vámot és az áfát a DigiKey intézi, más futárnál átvételkor kell fizetni. A DigiKey nettó és
+> bruttó árat is kiír, az alábbi táblázatokban a bruttó szerepel.
+
+## T1. DigiKey: szenzorok
+
+| BOM # | Alkatrész | DigiKey | Bruttó ár | Megjegyzés |
+|---|---|---|---|---|
+| 2.3 | pH Pro Kit V2 (ipari szonda + panel) | [SEN0169-V2](https://www.digikey.hu/hu/products/detail/dfrobot/SEN0169-V2/13166302) | ≈ 26 700 Ft | **most nincs raktáron**, lásd fent |
+| 2.5 | TDS szenzor | [SEN0244](https://www.digikey.hu/hu/products/result?keywords=SEN0244) | ≈ 4 860 Ft | |
+| 2.6 | Zavarosság szenzor | [SEN0189](https://www.digikey.hu/hu/products/result?keywords=SEN0189) | ≈ 4 080 Ft | |
+| 2.7 | Oldott oxigén szenzor *(opcionális)* | [SEN0237-A](https://www.digikey.hu/hu/products/result?keywords=SEN0237) | ≈ 69 600 Ft | gyártói átfutás kb. 9 hét |
+| 2.8 | BME280, Qwiic csatlakozóval | [SparkFun SEN-15440](https://www.digikey.hu/hu/products/result?keywords=SEN-15440) | ≈ 6 980 Ft | |
+| 2.8 | Qwiic kábel | [Adafruit 4210](https://www.digikey.hu/hu/products/detail/adafruit-industries-llc/4210/10230021) | ≈ 310–390 Ft | 100 mm, JST SH 4 pólusú, Qwiic-kompatibilis |
+| 2.9 | Leválasztó modul | [DFR0504](https://www.digikey.hu/hu/products/result?keywords=DFR0504) | ≈ 8 200 Ft | olcsóbb a BOM becslésénél |
+
+## T2. HESTORE: szenzorok és vezérlés
+
+| BOM # | Alkatrész | HESTORE | Bruttó ár | Megjegyzés |
+|---|---|---|---|---|
+| 2.1 | DS18B20, vízálló, 3 m | [DS18B20-3M](https://www.hestore.hu/prod_10051825.html) | ≈ 2 060 Ft / db | 2 db (1 tartalék) |
+| 1.2, 4.8 | USB-A – USB-C kábel | [AK-300340-005-S](https://www.hestore.hu/prod_10049554.html) | ≈ 2 630 Ft / db | 0,5 m. 20–30 cm-es nincs, a fél méteres is elfér a dobozban. 2 db: programozáshoz és a TPL5110 → Arduino táphoz |
+| 1.4 | Proto Shield UNO-hoz | [UNO-PROTO-BRD](https://www.hestore.hu/prod_10048105.html) | ≈ 670 Ft | |
+| 3.2 | LTE antenna | [5G-ANT-CP01B](https://www.hestore.hu/prod_10048289.html) | ≈ 5 050 Ft | SMA apa, 2 m kábel, mágneses talp, 6 dBi. IP védettséget nem adnak meg. Ha a modem panelen IPEX (u.FL) aljzat van, kell egy [u.FL – SMA átalakító](https://www.hestore.hu/prod_10028776.html) is. Sok modem panelhez jár antenna, rendeléskor nézd meg! |
+| 3.3 | Szintillesztő, 4 csatornás | [LS-BIDI-4](https://www.hestore.hu/prod_10036498.html) | ≈ 310 Ft / db | 2 db (1 tartalék) |
+
+## T3. Energiaellátás
+
+A [4.1.1 pont](../docs/04_energiaellatas.md#411-a-napelem-és-a-töltésvezérlő-párosítása--ezt-nem-szabad-elrontani)
+szerint a DFR0559 töltőhöz **5 V-os** napelem kell. 5–10 W-os, 5 V-os panelt nem találtunk
+magyar boltban, ezért **két 2,5 W-os panelt kötünk párhuzamosan** (5 W). Az
+[energiakalkulátor](../tools/energia_kalkulator.py) szerint 5 W-tal és 2 × 3000 mAh-s akkuval
+decemberben is marad többlet (+1,8 Wh/nap):
+
+```bash
+python3 tools/energia_kalkulator.py --napelem 5 --akku 6000
+```
+
+> ⚠️ **Mielőtt a panelt a töltőre kötöd,** napsütésben mérd meg multiméterrel az üresjárási
+> feszültségét (Voc)! **6,5 V fölött a DFR0559 tönkremegy.** A boltban nem adják meg a Voc-ot.
+
+| BOM # | Alkatrész | Bolt | Bruttó ár | Megjegyzés |
+|---|---|---|---|---|
+| 4.1 | Napelem 5 V, 2,5 W | HESTORE [PV150x130-5V/2.5W](https://www.hestore.hu/prod_10041679.html) | ≈ 4 520 Ft / db | **2 db**, párhuzamosan. Csak azonos típust köss párhuzamosan! |
+| 4.2 | Napelemes töltő (DFR0559) | DigiKey [DFR0559](https://www.digikey.hu/hu/products/result?keywords=DFR0559) | ≈ 3 250 Ft | a DigiKey „EVAL BOARD FOR CN3065” néven listázza: a DFR0559 a CN3065 chipre épül |
+| 4.3 | Li-ion cella 18650, **védett** | HESTORE [ICR18650-3000P](https://www.hestore.hu/prod_10044296.html) (Keeppower) | ≈ 5 960 Ft / db | **2 db**, 3000 mAh. Raktáron nem volt, 3 munkanapos szállítással rendelhető. A 3500 mAh-s Keeppower **nem védett**, az nem jó! |
+| 4.4 | Akkutartó | HESTORE [1 X 18650 W](https://www.hestore.hu/prod_10037457.html) | ≈ 400 Ft / db | **2 db**, és a két tartót párhuzamosan kötjük. Párhuzamos bekötésű dupla tartót nem találtunk (a HESTORE dupla tartója soros!). **A védett cella kb. 2–3 mm-rel hosszabb**, előbb próbáld ki, hogy belefér-e |
+| 4.5 | Biztosítéktartó | HESTORE [SI-HA127555](https://www.hestore.hu/prod_10023839.html) | ≈ 280 Ft | vezetékbe köthető, 5×20 mm-es üvegcsöves biztosítékhoz |
+| 4.5 | Biztosíték 3 A, lomha | HESTORE [5X20-T-3A](https://www.hestore.hu/prod_10044388.html) | ≈ 120 Ft / db | 3 db (2 tartalék). Lomha („T”), hogy a modem bekapcsolási áramlökése ne égesse ki |
+| 4.6 | TPL5110 időzítő | DigiKey [Adafruit 3435](https://www.digikey.hu/hu/products/detail/adafruit-industries-llc/3435/6817229) | ≈ 2 040 Ft | |
+| 4.7 | USB-A aljzat panel | HESTORE [USB-A-EXP-F](https://www.hestore.hu/prod_10048083.html) | ≈ 240 Ft | |
+| 4.9 | 470 kΩ ellenállás | HESTORE [RESISTOR-KIT-600](https://www.hestore.hu/prod_10052057.html) | – | az oktatási készlet ellenállás-készletéből (ebben van 1 kΩ, 4,7 kΩ, 10 kΩ, 100 kΩ, 470 kΩ is) |
+| 4.10 | 100 nF kerámia kondenzátor | HESTORE [100nF/50V RM5](https://www.hestore.hu/prod_10044815.html) | ≈ 30–65 Ft / db | 5 db |
+| 4.11 | 1000 µF / 10 V low-ESR | HESTORE [1000uF/10V LOW ESR](https://www.hestore.hu/prod_10028494.html) | ≈ 160 Ft / db | 2 db |
+
+## T4. HESTORE: tápkapcsolók
+
+| BOM # | Alkatrész | HESTORE | Bruttó ár | Megjegyzés |
+|---|---|---|---|---|
+| 5.1 | P-csatornás MOSFET | [AO3401](https://www.hestore.hu/prod_10038127.html) | ≈ 35 Ft / db (5+) | 8 db; −30 V, −4 A, 50 mΩ, SOT-23. **SOT-23 → DIP átalakító panelt a HESTORE-ban nem találtunk:** vagy közvetlenül a próbapanelre forrasztjuk (felnőtt), vagy máshol kell átalakítót venni |
+| 5.2 | NPN tranzisztor | [BC547B](https://www.hestore.hu/prod_10041581.html) | ≈ 20 Ft / db (5+) | 9 db |
+| 5.3 | Ellenállások (1 kΩ, 10 kΩ, 100 kΩ) | [RESISTOR-KIT-600](https://www.hestore.hu/prod_10052057.html) | – | az oktatási készletből |
+| 5.3b | 1 µF kerámia kondenzátor | [1uF/50V RM2.5](https://www.hestore.hu/prod_10039904.html) | ≈ 180 Ft / db (5+) | 3 db |
+
+## T5. Mechanika
+
+| BOM # | Alkatrész | Bolt | Bruttó ár | Megjegyzés |
+|---|---|---|---|---|
+| 6.1 | Vízálló doboz | villanyszerelési bolt, pl. **Tracon MED25209T** (250 × 200 × 90 mm, ABS, IP67) | ≈ 6 100 Ft | árösszehasonlító oldalon láttuk. 200 × 150 × 100 mm-es IP67 dobozt webshopban nem találtunk; a kicsit nagyobb doboz jó, több hely jut az akkuknak |
+| 6.2 | Tömszelence PG7 / PG9, IP67 | HESTORE [PG7-BK](https://www.hestore.hu/prod_10042103.html), [PG9-BK](https://www.hestore.hu/prod_10042105.html) | ≈ 135 / 205 Ft / db (5+) | 4 + 4 db. IP68-as PG7: [EG-7GY1](https://www.hestore.hu/prod_10031203.html) (≈ 340 Ft, 5+) |
+| 6.3 | Nyomáskiegyenlítő szelep | DigiKey [Amphenol VENT-PS1YBK-N8001](https://www.digikey.hu/hu/products/result?keywords=VENT-PS1YBK-N8001) | ≈ 1 400 Ft | anyával. A menetméretet (M12) rendelés előtt az adatlapon ellenőrizd |
+| 6.4 | Nedvességelnyelő | HESTORE [20-053-0012](https://www.hestore.hu/prod_10043336.html) | ≈ 170 Ft / db | agyag alapú, nem szilikagél, de ugyanúgy jó. „Utolsó darabok”, ha elfogy: színváltós szilikagél tasak barkácsáruházban vagy akvarisztikában |
+| 6.6 | Távtartó-készlet M3 | HESTORE [DZ-M3-SET120](https://www.hestore.hu/prod_10041108.html) | ≈ 4 190 Ft | 120 db, dobozban |
+| 6.10b | Árnyékolt kábel, 3 eres | HESTORE [LIYCY-3x0.25](https://www.hestore.hu/prod_10044262.html) | ≈ 720 Ft / m | méterre vágva, 3 m. Két erű bekötéshez is jó |
+| 6.10b | Ragasztós zsugorcső | HESTORE [WRDCC120130001003KC1](https://www.hestore.hu/prod_10044458.html) | ≈ 1 040 Ft | 12/3 mm, 4:1 zsugorodás |
+| 6.11 | GX12 csatlakozók *(opcionális)* | HESTORE [GX12-4P-M](https://www.hestore.hu/prod_10036815.html) + [GX12-4P-F](https://www.hestore.hu/prod_10041007.html) | ≈ 1 050 Ft / pár | 4 pár; 3 pólusú is van ([apa](https://www.hestore.hu/prod_10036814.html), [anya](https://www.hestore.hu/prod_10041006.html)) |
+| 6.5, 6.7–6.10, 6.12–6.13 | szerelőlap, PVC cső, rozsdamentes bilincsek, szögvas, gégecső, lakat, tábla | barkácsáruház, villanyszerelési bolt | ≈ 15 000 Ft | a BOM becslése alapján |
+
+## T6. Fogyóeszközök, vegyszerek
+
+| BOM # | Tétel | Bolt | Bruttó ár | Megjegyzés |
+|---|---|---|---|---|
+| 7.1 | pH 7,01 és 4,01 puffer | Hanna [HI7007-012](https://hannainst.hu/hu/product/ph-kalibralo-oldat-groline-hi7007-012/termekek/oldatok-es-reagensek/kalibralo-oldatok) + [HI7004-012](https://hannainst.hu/hu/product/ph-kalibralo-oldat-groline-hi7004-012/termekek/oldatok-es-reagensek/kalibralo-oldatok) | 2 × 4 318 Ft | ugyanaz, mint az oktatási készletnél; ha már megvan, nem kell újra |
+| 7.2 | EC kalibráló oldat 1413 µS/cm | Hanna [HI7031M, 230 ml](https://hannainst.hu/hu/product/termekek/oldatok-es-reagensek/kalibralo-oldatok/ec-kalibralo-oldat-hi7031m) | 9 176 Ft | a terepi TDS/EC szenzorhoz **kell** |
+| 7.3 | Desztillált víz | szupermarket, drogéria | ≈ 500–1 000 Ft | |
+| 7.4 | pH szonda tárolóoldat | Hanna [HI70300-012](https://hannainst.hu/hu/product/elektrod-tarolooldat-groline-hi70300-012/termekek/oldatok-es-reagensek/elektrod-tarolo-oldatok) | 4 318 Ft | a 3 mol/l KCl oldat helyett; ha az oktatási készlethez már megvan, közös lehet |
+| 7.5 | Ólommentes forrasztóón | HESTORE [SN99C-1.0/0.014](https://www.hestore.hu/prod_10045020.html) | ≈ 1 120 Ft | 1 mm, 14 g |
+| 7.6–7.7 | Kétkomponensű műgyanta, kültéri szilikon | barkácsáruház | ≈ 5 000 Ft | |
+
+## T7. Kommunikáció: modem és SIM
+
+| BOM # | Tétel | Hol? | Megjegyzés |
+|---|---|---|---|
+| 3.1 | A7670E alapú modem panel | külföldi webshop | **magyar boltban nincs.** Rendeléskor ellenőrizd: legyen VBAT bemenete és PWRKEY kivezetése ([bekotes.md](bekotes.md)), és nézd meg, milyen antennacsatlakozója van (IPEX vagy SMA), és jár-e hozzá antenna |
+| 3.4 | SIM kártya adatcsomaggal | bármelyik magyar mobilszolgáltató | kb. 10 MB/hó elég; a PIN kérést ki kell kapcsolni |
+
+## Költségösszesítő (terepi doboz)
+
+| Tétel | Bruttó ár |
+|---|---|
+| HESTORE | ≈ 50 500 Ft |
+| DigiKey (DO szenzor nélkül) | ≈ 58 000 Ft |
+| Hanna: EC oldat (+ pufferek és tárolóoldat, ha még nincsenek meg) | ≈ 9 200 – 22 100 Ft |
+| Modem panel (külföldről, becslés) | ≈ 8 000 – 15 000 Ft |
+| Doboz, mechanika és fogyóeszközök (villanyszerelési bolt, barkácsáruház) | ≈ 20 000 – 25 000 Ft |
+| **Összesen (DO szenzor és Arduino nélkül, szállítás nélkül)** | **≈ 146 000 – 171 000 Ft** |
+| + oldott oxigén szenzor (DigiKey) | + 69 600 Ft |
+| Havi üzemeltetés (SIM) | 500 – 2 000 Ft/hó |

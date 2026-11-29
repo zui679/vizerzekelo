@@ -55,6 +55,11 @@ A formátum: minden verziónál röviden, mi változott. Dátum: ÉÉÉÉ-HH-NN.
   oktatási készlethez (HESTORE, Hanna Instruments, mindenitt.hu), termékkódokkal, árakkal
   (≈ 81 500 Ft, 4 csoport + tartalék). Megjegyzés a pH pufferről: a HESTORE 6,86-os pora
   ~0,15 pH eltérést okoz, mert a program 7,00-ra kalibrál.
+- [hardware/beszerzes.md](hardware/beszerzes.md): a **terepi doboz** forrásai is (HESTORE,
+  DigiKey HU, Hanna; mechanika villanyszerelési boltból), ≈ 146–171 ezer Ft DO szenzor nélkül.
+  Az A7670E modem és megfelelő 5 V-os napelem nem kapható magyar boltban: a modem külföldről
+  jön, a DFR0559 töltőhöz két 2,5 W-os, 5 V-os panel kerül párhuzamosan (az
+  energiakalkulátor szerint 5 W egész évben elég).
 
 ## [0.2.2] – 2026-11-15
 ### Javítások (átnézés alapján, 2. kör)
