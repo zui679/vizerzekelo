@@ -60,6 +60,10 @@ A formátum: minden verziónál röviden, mi változott. Dátum: ÉÉÉÉ-HH-NN.
   Az A7670E modem és megfelelő 5 V-os napelem nem kapható magyar boltban: a modem külföldről
   jön, a DFR0559 töltőhöz két 2,5 W-os, 5 V-os panel kerül párhuzamosan (az
   energiakalkulátor szerint 5 W egész évben elég).
+- [hardware/beszerzes.md](hardware/beszerzes.md): itthon kapható modem az A7670E helyett: Waveshare
+  SIM7600G-H 4G HAT (HESTORE, ≈ 46 700 Ft). A firmware átírás nélkül kezeli, de 5 V-os tápot kér
+  (step-up modul az akkuról), és többet fogyaszt. Még nem próbáltuk ki; a nem ajánlott jelöltek
+  (DFRobot TEL0124, LilyGO, csupasz modulok, SIM800L) indoklással.
 
 ## [0.2.2] – 2026-11-15
 ### Javítások (átnézés alapján, 2. kör)

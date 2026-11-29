@@ -131,9 +131,10 @@ számol. A HESTORE-ban csak **6,86-os** por van, és ha ezt „7-esnek” haszn�
 **Mi hiányzik a magyar boltokból?**
 
 - **A7670E modem:** sem a HESTORE, sem a DigiKey, sem a MálnaPC, sem a RPiBolt nem árul ilyet.
-  A HESTORE-ban csak drága, más felépítésű SIM7600 panelek vannak (Raspberry Pi HAT, kb.
-  47 000 Ft nettó), ezek nem illenek a kapcsolásunkhoz. Ha a doboz **iskolai WiFi** hatótávolságán
-  belül lesz, a modem el is hagyható (a firmware WiFi módban is küld).
+  Itthon kapható helyettesítő a HESTORE **Waveshare SIM7600G-H 4G HAT** panelje: a firmware
+  átírás nélkül kezeli, de drágább, és 5 V-os tápot kér (lásd [T7](#t7-kommunikáció-modem-és-sim)).
+  Ha a doboz **iskolai WiFi** hatótávolságán belül lesz, a modem el is hagyható (a firmware WiFi
+  módban is küld).
 - **Waveshare Solar Power Manager (C):** nem kapható Magyarországon, ezért a DFRobot DFR0559
   töltőt választottuk (lásd T3).
 - **DFRobot pH Pro Kit (SEN0169-V2):** a DigiKey-nél most **nincs raktáron** (gyártói átfutás
@@ -234,7 +235,47 @@ python3 tools/energia_kalkulator.py --napelem 5 --akku 6000
 | BOM # | Tétel | Hol? | Megjegyzés |
 |---|---|---|---|
 | 3.1 | A7670E alapú modem panel | külföldi webshop | **magyar boltban nincs.** Rendeléskor ellenőrizd: legyen VBAT bemenete és PWRKEY kivezetése ([bekotes.md](bekotes.md)), és nézd meg, milyen antennacsatlakozója van (IPEX vagy SMA), és jár-e hozzá antenna |
+| 3.1 | *vagy:* Waveshare SIM7600G-H 4G HAT | HESTORE [SIM7600G-H-4G-HAT](https://www.hestore.hu/prod_10049483.html) | **≈ 46 700 Ft** (36 752 Ft nettó), raktáron. Magyarországon kapható helyettesítő, a feltételeit lásd lent |
 | 3.4 | SIM kártya adatcsomaggal | bármelyik magyar mobilszolgáltató | kb. 10 MB/hó elég; a PIN kérést ki kell kapcsolni |
+
+### Itthon kapható modem: Waveshare SIM7600G-H 4G HAT
+
+Magyar boltban csak **SIM7600** alapú modem panelt találtunk, amelyet a firmware átírás nélkül
+kezel. A program ugyanis a SIMCom A76xx / SIM7600 család HTTP parancsait használja (`AT+HTTPINIT`,
+`AT+HTTPACTION`). A HESTORE-ban (2026. november 29.) ez kapható:
+
+- **[SIM7600G-H-4G-HAT](https://www.hestore.hu/prod_10049483.html)** (Waveshare), ≈ 46 700 Ft,
+  raktáron. LTE Cat-4, „globális” változat. A sávjai között ott vannak a magyar hálózatok
+  sávjai is: B1, B3, B7, B8, B20, B28. Tartozékok: LTE antenna (150 mm), GNSS antenna és két
+  U.FL → SMA átalakító, így a [T2](#t2-hestore-szenzorok-és-vezérlés) külső SMA antennája
+  közvetlenül ráköthető.
+
+Raspberry Pi-hez készült, de a Waveshare leírása Arduino UNO bekötést is ad: a panel TXD lába
+a D0-ra, az RXD lába a D1-re megy (ez a firmware `Serial1` portja), és van egy PWR (bekapcsoló)
+lába is. **Az A7670E-hez képest ezek a különbségek:**
+
+| | A7670E panel (eredeti terv) | Waveshare SIM7600G-H 4G HAT |
+|---|---|---|
+| Ár | ≈ 8 000 – 15 000 Ft (külföldről) | ≈ 46 700 Ft (itthonról) |
+| Táp | VBAT, közvetlenül az akkuról (3,4–4,2 V) | **5 V**, a panelen saját feszültségszabályzó. Az akkuról egy **5 V / 2 A-es feszültségnövelő** (step-up) modul kell, pl. HESTORE [XL3608-5V-M](https://www.hestore.hu/prod_10051659.html) (≈ 540 Ft). Ennek a **bemenetét** kapcsolja a meglévő P-FET-es modem kapcsoló. A DFR0559 töltő 5 V-os kimenete (1 A) **nem elég** a modemnek |
+| Logikai szint | 1,8 V vagy 3,3 V, szintillesztő kell | a panelen 3,3 V / 5 V választható (jumper vagy forrasztható „VCCIO” pont, változattól függően). 5 V-ra állítva a szintillesztő elhagyható; **ellenőrizd a kapott panelen!** |
+| Bekapcsolás | PWRKEY impulzus (D9 → NPN) | Az új változat **magától bekapcsol**, amikor tápot kap (a PWR és a 3V3 gyárilag össze van kötve). Mivel a tápját úgyis kapcsoljuk, a PWRKEY vezetéket nem kell bekötni |
+| Indulási idő | néhány másodperc | **kb. 10–20 s.** Lehet, hogy a `config.h`-ban a `MODEM_BOOT_TIMEOUT_MS` értékét (20 s) növelni kell, ezt az első próbán derítsd ki |
+| Energia | kisebb | a step-up és a panel szabályzója miatt több vész el, és a Cat-4 modem is többet fogyaszt. Becslésünk szerint a napi fogyasztás kb. 2 Wh-ról 3 Wh körülire nő: 5 W-os napelemmel decemberben a többlet kicsi (kb. +1 Wh/nap), és az akku kb. 6 napot bír ki napfény nélkül. **Mérd meg a valódi fogyasztást!** Ha kevés, a DFR0559-re legfeljebb 10 W (4 × 2,5 W) panel köthető |
+| Méret | kicsi | 56 × 65 mm, elfér a dobozban |
+
+> **Ezt a cserét még nem próbáltuk ki.** A firmware parancsai a SIM7600-zal is működnek, de a
+> fenti bekötést (step-up, PWRKEY elhagyása, logikai szint) az első összeszereléskor
+> próbapanelen ellenőrizni kell, és utána a [bekotes.md](bekotes.md)-be is be kell írni.
+
+**Amit megnéztünk, de nem ajánlunk:**
+
+| Modem | Hol? | Miért nem? |
+|---|---|---|
+| DFRobot TEL0124 (SIM7600 4G Arduino shield) | DigiKey HU, ≈ 28 400 Ft, 3 db | A DigiKey SIM7600CE-T-nek (kínai sávok) nevezi, a gyártói leírás SIM7600G-H-nak, ezért nem biztos, hogy a magyar sávokat tudja. Shieldként a D7/D8 lábakat is foglalja, a D8 pedig nálunk a modem kapcsolója |
+| LilyGO T-SIM7600E-H | HESTORE, ≈ 55 500 Ft | ESP32 alapú panel modemmel, akkutartóval és napelemes töltővel. Az Arduinót is kiváltaná, de ehhez a firmware-t át kellene írni ESP32-re |
+| SIMCom A7682E, A7602E-H, SIM7600E csupasz modulok | DigiKey HU, HESTORE | felületszerelt (SMD) modulok, saját nyomtatott áramkör kellene hozzájuk |
+| SIM800L (2G) | HESTORE | más HTTP parancsokat használ (a firmware-t át kellene írni), és a 2G hálózat jövője bizonytalan |
 
 ## Költségösszesítő (terepi doboz)
 
@@ -244,6 +285,7 @@ python3 tools/energia_kalkulator.py --napelem 5 --akku 6000
 | DigiKey (DO szenzor nélkül) | ≈ 58 000 Ft |
 | Hanna: EC oldat (+ pufferek és tárolóoldat, ha még nincsenek meg) | ≈ 9 200 – 22 100 Ft |
 | Modem panel (külföldről, becslés) | ≈ 8 000 – 15 000 Ft |
+| *vagy:* Waveshare SIM7600G-H 4G HAT + step-up (itthonról) | *≈ 47 200 Ft (a végösszeg kb. 32 000 – 39 000 Ft-tal nő)* |
 | Doboz, mechanika és fogyóeszközök (villanyszerelési bolt, barkácsáruház) | ≈ 20 000 – 25 000 Ft |
 | **Összesen (DO szenzor és Arduino nélkül, szállítás nélkül)** | **≈ 146 000 – 171 000 Ft** |
 | + oldott oxigén szenzor (DigiKey) | + 69 600 Ft |
