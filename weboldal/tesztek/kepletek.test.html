@@ -61,6 +61,22 @@
       ["Akku: A3 = 1,99 V → 3,98 V", F.akkuFromA3(1.99), 3.98, 1e-9],
       ["Leválasztás-gyanú: 0,01 V", F.levaltNakTunik(0.01) ? 1 : 0, 1, 0],
       ["Leválasztás-gyanú: 2,5 V", F.levaltNakTunik(2.5) ? 1 : 0, 0, 0],
+      // ---- oktatási szenzorok (firmware/tesztek/07–10) ----
+      ["NTC (07): 2,5 V → 10 kΩ", F.ntcEllenallas(2.5, 5), 10000, 1e-9],
+      ["NTC (07): 10 kΩ → 25 °C", F.ntcHom(10000), 25, 1e-9],
+      ["NTC (07): 0 °C-on 33 620,6 Ω", F.ntcR(0), 33620.6037, 1e-3],
+      ["NTC (07): oda-vissza (8,3 °C)", F.ntcHom(F.ntcR(8.3)), 8.3, 1e-9],
+      ["Barkács EC (08): 2,5 V → 10 kΩ", F.diyVizEllenallas(2.5, 5), 10000, 1e-9],
+      ["Barkács EC (08): 10 kΩ → 100 µS", F.diyVezetes(10000), 100, 1e-9],
+      ["Barkács EC (08): 4,99 V → nem vezet (−1)", F.diyVizEllenallas(4.99, 5), -1, 0],
+      ["LDR (09): 1,5 V a 2,0 V-os tiszta jelhez → 25 %", F.ldrElnyeles(1.5, 2.0), 25, 1e-9],
+      ["LDR (09): több fény, mint tisztán → 0 %", F.ldrElnyeles(2.2, 2.0), 0, 0],
+      ["Káposzta (10): kék RGB → 240°", F.hueSzamol(0, 0, 1), 240, 1e-9],
+      ["Káposzta (10): sárga RGB → 60°", F.hueSzamol(1, 1, 0), 60, 1e-9],
+      ["Káposzta (10): 240° → pH 7,5", F.kaposztaPh(240), 7.5, 1e-9],
+      ["Káposzta (10): 10° (piros, „tekerve” 370°) → pH 2,22", F.kaposztaPh(10), 2.2222, 1e-4],
+      ["Káposzta (10): 60° → pH 12 (a táblázat vége)", F.kaposztaPh(60), 12, 0],
+      ["Káposzta: oda-vissza (pH 9,1)", F.kaposztaPh(F.kaposztaHue(9.1) % 360), 9.1, 1e-9],
     ];
 
     let jo = 0;

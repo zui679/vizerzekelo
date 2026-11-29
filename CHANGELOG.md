@@ -16,14 +16,18 @@ A formátum: minden verziónál röviden, mi változott. Dátum: ÉÉÉÉ-HH-NN.
   víz → szenzor → feszültség → ADC (31 minta, nyesett átlag) → képlet → elküldött érték.
   pH kalibráló mini-játék (a 6,86-os puffer hibájával), és bemutató arról, miért kap egyszerre
   csak egy szenzor áramot.
-- A `sensors.cpp` képletei JavaScriptben (`weboldal/js/fizika/kepletek.js`), böngészőben futó
-  tesztekkel (`weboldal/tesztek/kepletek.test.html`, 29 teszt).
+- **Drága vagy olcsó?** fül: terepi és oktatási szenzorok ugyanabban a vízben (DS18B20 ↔ NTC,
+  ipari pH ↔ vöröskáposzta ↔ tesztcsík, DFRobot TDS ↔ két csavar, SEN0189 ↔ LED + LDR), a
+  `firmware/tesztek/07–10` képleteivel, árakkal, és a pontosság–precizitás különbségével.
+- A `sensors.cpp` és a `firmware/tesztek/07–10` képletei JavaScriptben
+  (`weboldal/js/fizika/kepletek.js`), böngészőben futó tesztekkel
+  (`weboldal/tesztek/kepletek.test.html`, 44 teszt).
 - **Publikálás:** GitHub Pages a `main` ágról: <https://zui679.github.io/vizerzekelo/>. A gyökérben
   `.nojekyll` (a GitHub nem dolgozza fel Jekyll-lel a repót) és egy `index.html`, ami a
   gyökércímről a `weboldal/`-ra irányít.
 - A számok a `config.h`-ból és a dokumentációból származnak (`weboldal/js/adatok/`); a
-  `config.h` vagy a `sensors.cpp` változásakor a `konstansok.js`-t, illetve a `kepletek.js`-t
-  is frissíteni kell.
+  `config.h`, a `sensors.cpp` vagy a 07–10 tesztprogramok változásakor a `konstansok.js`-t,
+  illetve a `kepletek.js`-t is frissíteni kell.
 
 ### Tesztprogramok három lapra
 - A 11 tesztprogram mostantól az **UNO R4 WiFi**, a **Nano 33 IoT** és a **Nano RP2040 Connect**

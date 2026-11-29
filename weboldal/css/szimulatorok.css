@@ -203,3 +203,50 @@
   .jl-lepes:not(:last-child)::after { display: block; content: "↓"; right: auto; left: 50%; top: auto; bottom: -15px; transform: translateX(-50%); }
   .jelut { gap: 18px; }
 }
+
+/* ---------- „Drága vagy olcsó?” ---------- */
+.szabaly { background: color-mix(in srgb, var(--figyelem) 12%, var(--felulet)); border: 1px solid color-mix(in srgb, var(--figyelem) 40%, transparent); border-radius: var(--kerekites); padding: 10px 14px; font-size: .95rem; max-width: 860px; }
+.mod-valto { margin: 6px 0 18px; flex-wrap: wrap; }
+.mod-valto .valto-gomb { font-size: .92rem; padding: 8px 14px; }
+.modszerek { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.modszer-kartya {
+  display: flex; flex-direction: column; gap: 6px; background: var(--felulet); border: 1px solid var(--keret);
+  border-top: 5px solid var(--szoveg-halvany); border-radius: var(--kerekites); padding: 14px 16px; box-shadow: var(--arnyek);
+}
+.modszer-kartya.terepi { border-top-color: var(--kiemelt); }
+.modszer-kartya.barkacs { border-top-color: var(--siker); }
+.modszer-kartya.kezi { border-top-color: var(--figyelem); }
+.modszer-kartya h4 { margin: 0; font-size: 1.1rem; }
+.mk-fej { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .8rem; }
+.mk-tipus { font-weight: 700; color: var(--szoveg-halvany); }
+.mk-ar { font-weight: 700; background: var(--felulet-2); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.mk-elv { margin: 0; font-size: .9rem; color: var(--szoveg-halvany); }
+.mk-ertek { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; margin-top: 4px; }
+.mk-elteres { font-size: .9rem; font-weight: 600; min-height: 1.3em; }
+.mk-elteres.jo { color: var(--siker); }
+.mk-elteres.rossz { color: var(--hiba); }
+.mk-keplet { display: block; font-size: .76rem; line-height: 1.55; white-space: pre-wrap; background: var(--felulet-2); padding: 8px; border-radius: 6px; overflow-wrap: anywhere; }
+.mk-megj { margin: 0; font-size: .85rem; color: var(--figyelem); }
+.mk-pontossag { margin: auto 0 0; padding-top: 6px; font-size: .88rem; border-top: 1px solid var(--keret); }
+.otszor { margin-top: 18px; }
+.otszor h4 { margin: 0 0 6px; font-size: 1.05rem; }
+.otszor-eredmeny { margin-top: 12px; }
+.otszor-tabla td, .otszor-tabla th { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.otszor-tabla .vastag { font-weight: 700; }
+.otszor-ertekeles { margin: 10px 0 0; padding-left: 1.1em; }
+.pont-diagram { width: 100%; max-width: 760px; height: auto; display: block; margin-top: 12px; font-family: var(--betu); }
+.valodi-vonal { stroke: var(--siker); stroke-width: 2; stroke-dasharray: 5 4; }
+.sor-vonal { stroke: var(--keret); stroke-width: 1; }
+.meres-pont { fill: var(--kiemelt); opacity: .75; }
+.atlag-jel { stroke: var(--szoveg); stroke-width: 3; stroke-linecap: round; }
+.mire-eleg { margin-top: 18px; max-width: 860px; }
+.hue-sav { position: relative; height: 16px; border-radius: 8px; margin: 4px 0 22px; }
+.hue-pont { position: absolute; top: 18px; transform: translateX(-50%); font-size: .7rem; color: var(--szoveg-halvany); white-space: nowrap; }
+.hue-pont::before { content: ""; position: absolute; left: 50%; top: -6px; width: 1px; height: 6px; background: var(--szoveg-halvany); }
+.kicsi-szoveg { font-size: .82rem; margin: 0; }
+.csik-test { fill: #f4f1e8; stroke: #b9b3a3; }
+.kupak { fill: #2b3138; stroke: #6b7785; }
+.meret-vonal { stroke: var(--szoveg); stroke-width: 1.5; }
+.buborek { fill: #dff3ff; stroke: #8fb8d6; }
+.takaro { fill: color-mix(in srgb, #000 22%, transparent); stroke: var(--szoveg-halvany); stroke-dasharray: 6 4; }
+.ldr { fill: #ffe066; stroke: #8a6a3a; stroke-width: 2; }
