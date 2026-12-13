@@ -77,6 +77,13 @@ A formátum: minden verziónál röviden, mi változott. Dátum: ÉÉÉÉ-HH-NN.
   SIM7600G-H 4G HAT (HESTORE, ≈ 46 700 Ft). A firmware átírás nélkül kezeli, de 5 V-os tápot kér
   (step-up modul az akkuról), és többet fogyaszt. Még nem próbáltuk ki; a nem ajánlott jelöltek
   (DFRobot TEL0124, LilyGO, csupasz modulok, SIM800L) indoklással.
+- Új [hardware/beszerzes.xlsx](hardware/beszerzes.xlsx): a beszerzendő tételek táblázatban
+  (oktatási készlet, terepi doboz, boltonkénti összesítő), linkekkel, kötelező / opcionális /
+  alternatíva jelöléssel és a rendelés követésére szolgáló oszlopokkal.
+- [hardware/beszerzes.md](hardware/beszerzes.md) T8: gyorsabb, itthoni beszerzés a DigiKey
+  helyett (TDS-M és AS21-5V töltő a HESTORE-ból, Adafruit BME280 a MálnaPC-ből, SEN0189 az
+  RS-ről, Hanna HI1230B terepi pH elektróda). A DFR0504 leválasztó a zavarás-próbáig
+  elhalasztható; a TPL5110 itthon nem kapható. Az Excelben „A” típusú sorokként.
 
 ## [0.2.2] – 2026-11-15
 ### Javítások (átnézés alapján, 2. kör)

@@ -7,6 +7,10 @@
 > A HESTORE **nettó** árakat mutat, ezeket 27 % áfával számoltuk át bruttóra (kerekítve).
 > A szállítási díj sehol sincs benne.
 
+> 📊 **Táblázatban is:** [beszerzes.xlsx](beszerzes.xlsx). Minden tétel benne van linkkel,
+> darabszámmal és árral, boltonkénti összesítővel. A „Megrendelve” és a „Megérkezett” oszlopban
+> követhető a rendelés.
+
 A fájl két részből áll:
 
 - **Iskolai (oktatási) készlet** (alább, 1–5. pont): az
@@ -140,6 +144,9 @@ számol. A HESTORE-ban csak **6,86-os** por van, és ha ezt „7-esnek” haszn�
 - **DFRobot pH Pro Kit (SEN0169-V2):** a DigiKey-nél most **nincs raktáron** (gyártói átfutás
   kb. 9 hét). Érdemes az RS Components magyar oldalán is megnézni (RS cikkszám: 216-3779), ezt
   automatikusan nem tudtuk ellenőrizni.
+
+> **Sietős?** A DigiKey-tételek nagy része itthoni raktárból vagy helyettesítővel is megoldható,
+> lásd [T8](#t8-gyorsabb-beszerzés-digikey-helyett).
 
 > **Tipp:** a DigiKey **28 000 Ft felett ingyen szállít**, alatta 6 000 Ft a díj. UPS-szel a
 > vámot és az áfát a DigiKey intézi, más futárnál átvételkor kell fizetni. A DigiKey nettó és
@@ -276,6 +283,29 @@ lába is. **Az A7670E-hez képest ezek a különbségek:**
 | LilyGO T-SIM7600E-H | HESTORE, ≈ 55 500 Ft | ESP32 alapú panel modemmel, akkutartóval és napelemes töltővel. Az Arduinót is kiváltaná, de ehhez a firmware-t át kellene írni ESP32-re |
 | SIMCom A7682E, A7602E-H, SIM7600E csupasz modulok | DigiKey HU, HESTORE | felületszerelt (SMD) modulok, saját nyomtatott áramkör kellene hozzájuk |
 | SIM800L (2G) | HESTORE | más HTTP parancsokat használ (a firmware-t át kellene írni), és a 2G hálózat jövője bizonytalan |
+
+## T8. Gyorsabb beszerzés: DigiKey helyett
+
+A DigiKey tengerentúlról szállít. Ha gyorsabban kell, a DigiKey-tételek nagy része
+**itthoni raktárból vagy itthon kapható helyettesítővel** is megoldható (2026. december 6-i
+állapot). Az EU-s Botland is szóba jött, de ott a legtöbb DFRobot tétel épp nem kapható.
+
+| DigiKey-tétel | Gyorsabb megoldás | Bolt | Bruttó ár | Mire figyelj? |
+|---|---|---|---|---|
+| TDS szenzor (SEN0244) | **TDS-M** (SEN0244-klón) | [HESTORE](https://www.hestore.hu/prod_10041588.html) | ≈ 2 270 Ft | ugyanaz a kapcsolás és képlet, a fő program kezeli. Kérdezd meg, hogy a szonda benne van-e! |
+| Napelemes töltő (DFR0559) | **AS21-5V** | [HESTORE](https://www.hestore.hu/prod_10049002.html), > 150 db raktáron | ≈ 830 Ft | bemenet 4,5–8 V (az 5 V-os panelhez **nagyobb a tartalék**, mint a DFR0559 6,5 V-ja), töltés max. 1 A, 5 V / 1,2 A kimenet. **Nincs** benne MPPT és akku-hőmérsékletfigyelés, mélykisütés-védelmet nem írnak, ezért a **védett** cellák itt különösen fontosak |
+| BME280 Qwiic (SparkFun SEN-15440) + kábel | **Adafruit 2652** (STEMMA QT, Qwiic-kompatibilis) + **A4399** kábel (50 mm) | [MálnaPC](https://malnapc.hu/a2652-bme280-i2c-or-spi-temperature-humidity-pressure-sensor) (4 db), [kábel](https://malnapc.hu/a4399-stemma-qt-qwiic-jst-sh-4-pin-cable-50mm) | ≈ 7 980 Ft | forrasztás nélkül a Qwiic aljzatba dugható. A bolti leírás nem említi a STEMMA QT aljzatot, a fotón nézd meg |
+| | *vagy olcsóbban:* **BME280-M** + **SHR-4-CABLE** (JST SH 4 pólusú kábel) | HESTORE: [modul](https://www.hestore.hu/prod_10039068.html), [kábel](https://www.hestore.hu/prod_10049136.html) | ≈ 3 580 Ft | a kábel másik végét a modulra kell **forrasztani**, Qwiic sorrendben: GND, 3,3 V, SDA, SCL (fekete, piros, kék, sárga). A firmware a Qwiic buszt (`Wire1`, 3,3 V) használja |
+| Zavarosság szenzor (SEN0189) | ugyanez | [RS Components HU](https://hu.rs-online.com/web/p/arduino-kompatibilis-kartyak-es-keszletek/2163780) | ≈ 4 540 Ft | itthon csak itt találtuk. Az RS 15 000 Ft felett ingyen szállít. A készletet automatikusan nem tudtuk ellenőrizni |
+| Leválasztó modul (DFR0504) | **egyelőre elhagyható** | – | – | a program egyszerre csak egy szenzort kapcsol be. Először végezd el a [zavarás-próbát](../docs/07_osszeszereles.md) leválasztó nélkül, és csak akkor rendeld meg (DigiKey, RS), ha a pH érték az EC mérés közben elmászik |
+| pH Pro Kit (SEN0169-V2) | **Hanna HI1230B** gélelektrolitos, PEI házas terepi elektróda (BNC) + a **PH-4502C** panel | [Hanna HU](https://hannainst.hu/hu/product/termekek/elektrodok/ph-elektrod-altalanos-hi1230b) + [HESTORE EQV-PH-BRD](https://www.hestore.hu/prod_10047969.html) | ≈ 63 150 + 3 420 Ft | a DigiKey-nél egyébként sincs raktáron. **Kétszer annyiba kerül**, de itthonról jön, és a Hanna terepi használatra ajánlja. A Hanna oldala készletet nem mutat, rendelés előtt kérdezz rá! A firmware-ben: `#define PH_BOARD PH_BOARD_PH4502C` |
+| TPL5110 időzítő | **itthon nem találtuk** | – | – | Lehetőségek: (1) csak ezt rendeld a DigiKey-ről vagy az RS-től; a DigiKey-nél 28 000 Ft alatt 6 000 Ft a szállítás. (2) A HESTORE DS3231 óramodulja ([DS3231+AT24C32](https://www.hestore.hu/prod_10038042.html), ≈ 1 580 Ft) riasztásával is be lehet kapcsolni az Arduinót egy P-FET-en át, de ehhez **a kapcsolást és a firmware-t át kell tervezni**. (3) A teszteléshez nem kell: az első próbák USB-tápról mennek |
+| Nyomáskiegyenlítő szelep | elhagyható (opcionális) | villanyszerelési bolt | – | kérdezz M12-es „légző szelepet” (membrános páraszellőzőt) |
+| Oldott oxigén szenzor (SEN0237-A) | – | – | – | opcionális; itthoni forrást nem találtunk |
+
+**Javasolt sorrend:** a HESTORE- és a MálnaPC-rendeléssel (és a zavarosság-szenzorral az
+RS-ről) a doboz szinte teljesen megépíthető és USB-tápról kipróbálható. Közben jöhet a TPL5110,
+és ha a zavarás-próba szerint kell, a leválasztó modul.
 
 ## Költségösszesítő (terepi doboz)
 
